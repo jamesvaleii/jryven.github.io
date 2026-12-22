@@ -1,54 +1,28 @@
----
-type: readme
----
+# jamesvaleii.com
 
-# James Valeii - Personal Website
+The first release serves work experience as JSON. A future portfolio can render the same data and keep both named endpoints stable.
 
-Static HTML portfolio website showcasing professional experience, technical competencies, and personal biography. Built with semantic HTML5, consolidated CSS, and minimal JavaScript for optimal performance and accessibility.
+| Path | Response |
+| --- | --- |
+| `/` | Same JSON body as `/experience.json` during the API-only release |
+| `/experience.json` | Application Helper `application-helper.data.work-experience/v1` with ordered `entries` |
+| `/resume.json` | Resume Machine’s [JSON Resume](https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json) work section, keyed by `work` |
 
-## Features
+[experience.json](experience.json) is the only editable public data file. It contains three work records shared by both sources. [Data and release notes](documentation/README.md) describe how to update it.
 
-- **Semantic HTML5** - Proper header, main, footer structure
-- **Consolidated CSS** - Single stylesheet for all pages
-- **Print-optimized CV** - Custom print styling and popup functionality
-- **Responsive Design** - Mobile-first flexbox grid system
-- **React Components** - Interactive elements for enhanced UX
+## Preview
 
-## Local Development
+Use Python 3.10 or later. No external packages or private inputs are needed.
 
-### Start Development Server
-```bash
-# Python 3
-python3 -m http.server 8000
-
-# Python 2 (fallback)
-python -m SimpleHTTPServer 8000
-
-# Node.js alternative
-npx http-server
+```sh
+python3 -m unittest -v
+python3 feed.py serve --port 8000
 ```
 
-### View Site
-Open [http://localhost:8000](http://localhost:8000) in your browser
+Read [the local feed](http://127.0.0.1:8000/) or run `curl -i http://127.0.0.1:8000/resume.json`. Restart the preview after editing the data. It serves only the three routes in the table.
 
-### File Structure
-```
-├── index.html          # Homepage
-├── about.html          # Biography
-├── cv.html             # Curriculum Vitae
-├── styles.css          # Consolidated stylesheet
-├── styles/             # Individual CSS files (fonts, print)
-├── scripts/            # JavaScript components
-├── fonts/              # Web font files
-└── images/             # Site assets
-```
+## Publish
 
-## Deployment
+`python3 feed.py build` creates the `_site/` artifact. GitHub Pages must use **GitHub Actions** as its source before this version reaches main. The previous branch-based publisher served the repository root. The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the built artifact from main.
 
-Hosted on GitHub Pages at [jamesvaleii.com](https://jamesvaleii.com)
-
-# TODO
-
-- [ ] Query recent data (such as 'reads') from DB
-- [ ] Identify a better featured image for SEO
-- [ ] Create a favicon
+On GitHub Pages, use `/experience.json` for API clients. Pages serves the root JSON body through `index.html` with a `text/html` header. For strict JSON at the root, configure a host to serve `/experience.json` internally for `/` with `Content-Type: application/json`. The local preview uses this behavior. See [GitHub Pages MIME types](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#mime-types-on-github-pages).

@@ -1,63 +1,10 @@
----
-id: roadmap-0-career-jamesvaleii.com
-title: Project Roadmap
-description: Development roadmap and planning for 0-career-jamesvaleii.com
-last_updated: 2025-12-02
-version: 2.2.0
-phase: initial-development
----
+# Release checks
 
-# Roadmap
+Before the first release, select one publisher. The GitHub Pages workflow requires the GitHub Actions publishing source. A host with control over headers can instead map `/` directly to `/experience.json` and serve both as JSON.
 
-Strategic planning and development roadmap for 0-career-jamesvaleii.com.
+- Check that `_site/` contains only `CNAME`, `index.html`, `experience.json` and `resume.json`.
+- Verify both domain names over HTTPS. Compare the root response body with `/experience.json` and check the media types on both named feeds.
+- Confirm that the former HTML pages and repository files are absent from the published site.
+- To roll back, redeploy the previous known-good Pages artifact or restore the prior site revision and its publishing source.
 
-## Current Phase
-
-**Phase:** Initial Development
-
-## Development Goals
-
-### Current Sprint
-
-- Objective 1
-- Objective 2
-- Objective 3
-
-### Next Sprint
-
-- Future objective 1
-- Future objective 2
-
-### Later
-
-- Deferred objective 1
-- Deferred objective 2
-
-## Timeline
-
-- **Q1 2025:** Initial Development
-- **Q2 2025:** Alpha Release
-- **Q3 2025:** Beta Release
-- **Q4 2025:** Production Release
-
-## Success Criteria
-
-- Criterion 1
-- Criterion 2
-- Criterion 3
-
-## Dependency Notes
-
-Add any external dependencies or blocked items here.
-
-## Phase Transition Criteria
-
-Criteria for transitioning from Initial Development to next phase:
-
-- [ ] Criterion 1
-- [ ] Criterion 2
-- [ ] Criterion 3
-
----
-
-**Last Updated:** 2025-12-02
+When a design is ready, render it at `/` using the public data. Keep `/experience.json` and `/resume.json` available to existing clients.

@@ -14,7 +14,7 @@ In the [example](example.json), `role_01` is public and `role_02` is professiona
 | Resume Machine | Two jobs and two highlights for the first role. The current job starts in 2024, with no invented month or end date. |
 | Application Hellper | Two work entries, stable internal IDs, dates with precision and explicit employment flags. It retains control of attachment verification, destination approval and execution. |
 
-Correcting a date once in `work_experience` updates all three views the next time they are generated. The website keeps its existing [work feed](../../../experience.json) and JSON Resume endpoint. This draft makes no change to the published data or the active writers.
+Correcting a date in `work_experience` updates eligible views the next time they are generated. The [website renderer](../../../derive.py) creates a separate presentation for the domain. The `website` adapter in this module is the compatibility work section. The private [rendering workflow](../../../documentation/development/abstract.md) also describes the cover-letter phone reader and the local preview.
 
 ## Ownership and versioning
 
@@ -45,7 +45,7 @@ Apply **both** the Draft 2020-12 schema and `validate(document)` in [biography.p
 1. Use globally unique IDs. Resolve each link to its expected collection. Public slugs are unique and independent of private IDs. Identify sources by stable references pinned to a revision or digest.
 2. Dates have year, month or day precision. Do not pad. For employment, an explicit null end means ongoing. An omitted end means unknown, which blocks approval. Reject impossible dates and ranges reversed at their common precision.
 3. A claim supporting approved content must be a candidate fact with status `verified`, `operator_verified` or `verified_qualitative`. Check parent claims too. Reject cycles. Restrictions and preferences cannot substantiate an achievement.
-4. `draft` and `withdrawn` records are ineligible. `private` records stay internal. The professional views can use approved professional and public records. The website can use only approved public records. Check linked achievements independently. The website exports exactly eight work fields. An empty public selection stops the build for review.
+4. `draft` and `withdrawn` records are ineligible. `private` records stay internal. The professional views can use approved professional and public records. The website can use only approved public records. Check linked achievements independently. The compatibility work feed exports exactly eight work fields. An empty public work selection stops derivation.
 5. Allow multiple roles at one employer. Application Hellper currently matches by employer or alias. Its reference export rejects ambiguous matches pending an ID-aware reader. Preserve the roles separately.
 6. A catalog term alone cannot establish a personal skill. Resolve each projected skill to exactly one catalog facet. The personal index keeps its own ordering and may revisit a subgroup later.
 
@@ -86,6 +86,6 @@ The check validates the website response and its public JSON Resume view, runs t
 
 1. **Reconcile the input.** Verify the source revision and digest before importing a résumé snapshot. Retain the capture and approved corrections in private storage.
 2. **Review conflicts.** Keep approved applicant dates and names as the initial candidates. Fill missing titles or summaries from matched résumé records. Resolve differences in dates and education before accepting a revision. Do not silently truncate narratives to application form limits. Preserve personal skill placements using `index_placement`.
-3. **Create the private master.** Choose its private storage and writer. Import in draft state, with field-level provenance for merged records. Review old highlights individually and link verified results. Keep raw evidence, private references, eligibility, PDF paths, approvals and per-job state in their existing protected systems as appropriate. Store only the supporting claims and references needed by the biography.
+3. **Maintain the private master.** Import changes in draft state, with field-level provenance for merged records. Review old highlights individually and link verified results. Keep raw evidence, eligibility, PDF paths, approvals and per-job state in their existing protected systems. Store only the supporting claims and references needed by the biography.
 4. **Compare in parallel.** Validate a single revision and compare the three generated views to their current inputs. Exercise the full résumé generator and application composition with test data. The helper projection is its standalone work section. Its protected core, attachment digest, eligibility and destination approvals still come from the helper.
 5. **Cut over once.** Retire hand edits to generated records only after parity and review. Feed the existing website build a reviewed public projection from a private build step. Keep the full biography out of the checkout, artifacts and logs. Retain the previous known-good revision for rollback.

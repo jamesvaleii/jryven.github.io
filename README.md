@@ -1,28 +1,29 @@
 # jamesvaleii.com
 
-The first release serves work experience as JSON. A future portfolio can render the same data and keep both named endpoints stable.
+The site presents selected professional information as JSON. A future design can render the same responses.
 
 | Path | Response |
 | --- | --- |
-| `/` | Same JSON body as `/experience.json` during the API-only release |
-| `/experience.json` | Application Helper `application-helper.data.work-experience/v1` with ordered `entries` |
-| `/resume.json` | Resume Machine’s [JSON Resume](https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json) work section, keyed by `work` |
+| `/` and `/biography.json` | Professional biography with [named collections](documentation/user/guide.md) such as `skills["node-js"]` |
+| `/experience.json` | Application Helper work experience with ordered `entries` |
+| `/resume.json` | [JSON Resume](https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json) work section |
 
-[experience.json](experience.json) is the only editable public data file. It contains three work records shared by both sources. [Data and release notes](documentation/README.md) describe how to update it.
+[site.json](site.json) is a filtered snapshot for release. Keep the private biography, record selection and receipts outside this repository. Correct facts at their origin and regenerate the snapshot using the [private rendering workflow](documentation/development/abstract.md).
 
-## Preview
+## Preview the release snapshot
 
-Use Python 3.10 or later. No external packages or private inputs are needed.
+Use Python 3.10 or later. The public build uses only the standard library.
 
 ```sh
 python3 -m unittest -v
+python3 feed.py build
 python3 feed.py serve --port 8000
 ```
 
-Read [the local feed](http://127.0.0.1:8000/) or run `curl -i http://127.0.0.1:8000/resume.json`. Restart the preview after editing the data. It serves only the three routes in the table.
+Read [the local biography](http://127.0.0.1:8000/biography.json). Restart the preview after replacing the snapshot. The server exposes only the four paths in the table.
 
-## Publish
+## Publication
 
-`python3 feed.py build` creates the `_site/` artifact. GitHub Pages must use **GitHub Actions** as its source before this version reaches main. The previous branch-based publisher served the repository root. The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the built artifact from main.
+The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the five files built under `_site/` from main. Select GitHub Actions as the Pages source before release. Review the [release checks](documentation/development/roadmap.md).
 
-On GitHub Pages, use `/experience.json` for API clients. Pages serves the root JSON body through `index.html` with a `text/html` header. For strict JSON at the root, configure a host to serve `/experience.json` internally for `/` with `Content-Type: application/json`. The local preview uses this behavior. See [GitHub Pages MIME types](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#mime-types-on-github-pages).
+Use `/biography.json` for API clients. GitHub Pages serves the same bytes through `index.html` at the root with a `text/html` header. A host with header control can serve the root as `application/json`, as the local preview does.

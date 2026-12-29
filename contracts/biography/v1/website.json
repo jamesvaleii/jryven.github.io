@@ -1,0 +1,17 @@
+{
+  "source": "~/.config/platform/operator/bio.json",
+  "catalog": "~/resume-machine/data/source/skills-catalog.json",
+  "target": "site.json",
+  "profiles": [
+    "GitHub",
+    "LinkedIn"
+  ],
+  "narratives": [
+    "career_summary"
+  ],
+  "preview_slugs": {
+    "Goop": "goop",
+    "No Borders Inc": "no-borders",
+    "Boiling Pot Media": "boiling-pot-media"
+  }
+}

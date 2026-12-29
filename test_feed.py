@@ -3,7 +3,6 @@ import tempfile
 import threading
 import unittest
 from http.client import HTTPConnection
-from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 import feed
@@ -11,13 +10,34 @@ import feed
 
 class ExperienceTests(unittest.TestCase):
     def setUp(self):
-        self.source = json.loads((feed.ROOT / "experience.json").read_text(encoding="utf-8"))
+        self.snapshot = json.loads((feed.ROOT / "site.json").read_text(encoding="utf-8"))
+        self.source = {"schema_version": feed.VERSION,
+                       "entries": [{**j, "highlights": list(j["highlights"].values())}
+                                   for j in self.snapshot["work_experience"]]}
         self.entry = self.source["entries"][0]
 
     def test_work_projection_is_lossless_for_public_fields(self):
         bodies = feed.responses()
-        self.assertEqual(bodies["/"], bodies["/experience.json"])
-        self.assertEqual(json.loads(bodies["/"]), self.source)
+        self.assertEqual(bodies["/"], bodies["/biography.json"])
+        self.assertEqual(json.loads(bodies["/experience.json"]), self.source)
+        display = json.loads(bodies["/"])
+        self.assertEqual(display["identity"], self.snapshot["identity"])
+        for key in ("contact", "profiles", "narratives", "volunteer_experience",
+                    "education", "skills", "expertise"):
+            self.assertIsInstance(display[key], dict)
+            self.assertEqual(len(display[key]), len(self.snapshot[key]))
+        self.assertEqual(len(display.get("certifications", {})), len(self.snapshot.get("certifications", [])))
+        self.assertEqual(list(display["work_experience"]), [j["entry_id"] for j in self.source["entries"]])
+        for job in self.source["entries"]:
+            role = display["work_experience"][job["entry_id"]]
+            self.assertEqual(role, {"company": job["company"], "job_title": job["job_title"],
+                                    "start": feed.iso_date(job["start"]),
+                                    "end": feed.iso_date(job["end"]) if job["end"] else None,
+                                    "summary": job["summary"]})
+        self.assertEqual(list(display.get("achievements", {}).values()),
+                         [{"company": j["company"], "text": h}
+                          for j in self.source["entries"] for h in j["highlights"]]
+                         + [{"text": row["text"]} for row in self.snapshot.get("achievements", [])])
         self.assertEqual(self.source["schema_version"], "application-helper.data.work-experience/v1")
         work = json.loads(bodies["/resume.json"])["work"]
         self.assertEqual(len(work), len(self.source["entries"]))
@@ -69,15 +89,31 @@ class ExperienceTests(unittest.TestCase):
             output = Path(folder) / "_site"
             feed.build(output)
             self.assertEqual({p.name for p in output.iterdir()},
-                             {"index.html", "experience.json", "resume.json", "CNAME"})
+                             {"index.html", "biography.json", "experience.json", "resume.json", "CNAME"})
             for path, body in feed.responses().items():
                 self.assertEqual((output / (path[1:] or "index.html")).read_bytes(), body)
             (output / "unexpected.txt").touch()
             with self.assertRaises(ValueError):
                 feed.build(output)
 
+    def test_build_refuses_linked_outputs_before_writing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "_site"
+            output.mkdir()
+            sentinel = Path(folder) / "unchanged"
+            sentinel.write_bytes(b"initial")
+            target = output / "resume.json"
+            for link in (target.symlink_to, target.hardlink_to):
+                with self.subTest(link=link.__name__):
+                    link(sentinel)
+                    with self.assertRaises(ValueError):
+                        feed.build(output)
+                    self.assertEqual(sentinel.read_bytes(), b"initial")
+                    self.assertEqual(list(output.iterdir()), [target])
+                    target.unlink()
+
     def test_http_surface(self):
-        with ThreadingHTTPServer(("127.0.0.1", 0), feed.FeedHandler) as server:
+        with feed.FeedServer(("127.0.0.1", 0), feed.FeedHandler) as server:
             server.bodies = feed.responses()
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
@@ -91,11 +127,26 @@ class ExperienceTests(unittest.TestCase):
                         self.assertEqual(response.headers.get_content_type(), "application/json")
                         self.assertEqual(int(response.headers["Content-Length"]), len(body))
                         self.assertEqual(response.read(), body if method == "GET" else b"")
-                for path in ("/cv", "/about", "/.git/config", "/../README.md"):
+                for path in ("/cv", "/about", "/.git/config", "/../README.md",
+                             "/site.json", "/bio.json", "/current.json", "/selection.json"):
                     client.request("GET", path)
                     response = client.getresponse()
                     self.assertEqual(response.status, 404)
                     self.assertEqual(json.load(response), {"error": "Not found"})
+                server.private_preview = True
+                client.request("GET", "/biography.json")
+                response = client.getresponse()
+                self.assertEqual(response.status, 200)
+                self.assertEqual(response.headers["Cache-Control"], "private, no-store")
+                self.assertEqual(response.headers["Cross-Origin-Resource-Policy"], "same-origin")
+                self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
+                self.assertNotIn("Access-Control-Allow-Origin", response.headers)
+                self.assertEqual(response.read(), server.bodies["/biography.json"])
+                for headers in ({"Host": "example.invalid"}, {"Origin": "https://example.invalid"}):
+                    client.request("GET", "/", headers=headers)
+                    response = client.getresponse()
+                    self.assertEqual(response.status, 403)
+                    self.assertNotIn(server.bodies["/"], response.read())
                 client.close()
             finally:
                 server.shutdown()

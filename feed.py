@@ -1,12 +1,13 @@
-"""Build the public experience feeds or preview them on loopback."""
+"""Build the public biography and work feeds or preview them on loopback."""
 
 import argparse
-import json
 import re
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
+
+import presentation
 
 
 ROOT = Path(__file__).resolve().parent
@@ -62,46 +63,75 @@ def resume_view(feed):
         }
         if entry["end"] is not None:
             end = iso_date(entry["end"])
-            start = item["startDate"]
-            shared = min(len(start), len(end))
-            if end[:shared] < start[:shared]:
-                raise ValueError(f"{key}: end precedes start")
+            presentation.check_range(item["startDate"], end)
             item["endDate"] = end
         work.append(item)
     return {"work": work}
 
 
-def responses():
-    feed = json.loads((ROOT / "experience.json").read_text(encoding="utf-8"))
+def render(doc, forbidden=()):
+    if not isinstance(doc, dict) or not isinstance(doc.get("work_experience"), list):
+        raise ValueError("Expected a biography presentation")
+    entries = []
+    for job in doc["work_experience"]:
+        if not isinstance(job, dict) or not isinstance(job.get("highlights"), dict):
+            raise ValueError("Expected work highlights keyed by topic")
+        highlights = presentation.named(job["highlights"].items())
+        entries.append({**job, "highlights": list(highlights.values())})
+    feed = {"schema_version": VERSION, "entries": entries}
     resume = resume_view(feed)
+    presentation.check(doc, iso_date, forbidden)
+    biography = presentation.encode(presentation.display(doc, iso_date))
+    return {"/": biography, "/biography.json": biography,
+            "/experience.json": presentation.encode(feed), "/resume.json": presentation.encode(resume)}
 
-    def encode(data):
-        return (json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode()
 
-    experience = encode(feed)
-    return {"/": experience, "/experience.json": experience, "/resume.json": encode(resume)}
+def responses(snapshot=ROOT / "site.json"):
+    if snapshot.is_symlink() or not snapshot.is_file():
+        raise ValueError("Expected a regular presentation file")
+    return render(presentation.decode(snapshot.read_bytes()))
 
 
 def build(output):
     bodies = responses()
     # Refuse a dirty output directory so stale or private files cannot be uploaded.
     output.mkdir(exist_ok=True)
-    files = {"index.html": bodies["/"], "experience.json": bodies["/experience.json"],
-             "resume.json": bodies["/resume.json"], "CNAME": (ROOT / "CNAME").read_bytes()}
-    if output.is_symlink() or any(p.is_symlink() or p.name not in files for p in output.iterdir()):
+    files = {(path[1:] or "index.html"): body for path, body in bodies.items()}
+    domain = ROOT / "CNAME"
+    if domain.is_symlink() or domain.read_bytes().strip() != b"www.jamesvaleii.com":
+        raise ValueError("Unexpected custom domain")
+    files["CNAME"] = b"www.jamesvaleii.com"
+    if output.is_symlink() or any(p.is_symlink() or p.name not in files or not p.is_file()
+                                  or p.stat().st_nlink != 1 for p in output.iterdir()):
         raise ValueError("Unexpected files or symlinks in the publish directory")
     for name, body in files.items():
         (output / name).write_bytes(body)
 
 
+class FeedServer(ThreadingHTTPServer):
+    # A burst of parallel requests can exceed the five-slot default on Python 3.14.
+    request_queue_size = 128
+
+
 class FeedHandler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if getattr(self.server, "private_preview", False):
+            authority = f"127.0.0.1:{self.server.server_port}"
+            if (self.headers.get("Host") != authority or
+                    self.headers.get("Origin", "http://" + authority) != "http://" + authority):
+                self.send_error(403)
+                return
         body = self.server.bodies.get(urlsplit(self.path).path)
         self.send_response(200 if body is not None else 404)
         if body is None:
             body = b'{"error":"Not found"}\n'
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        if not getattr(self.server, "private_preview", False):
+            self.send_header("Access-Control-Allow-Origin", "*")
+        else:
+            self.send_header("Cache-Control", "private, no-store")
+            self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+            self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.command != "HEAD":
@@ -114,11 +144,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["build", "serve"])
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--preview", type=Path, help="Filtered candidate for loopback only")
     args = parser.parse_args()
     if args.command == "build":
+        if args.preview:
+            parser.error("--preview is restricted to serve")
         build(ROOT / "_site")
     else:
-        with ThreadingHTTPServer(("127.0.0.1", args.port), FeedHandler) as server:
-            server.bodies = responses()
+        with FeedServer(("127.0.0.1", args.port), FeedHandler) as server:
+            server.private_preview = args.preview is not None
+            server.bodies = responses(args.preview) if args.preview else responses()
             print(f"Serving http://127.0.0.1:{server.server_port}/", flush=True)
             server.serve_forever()

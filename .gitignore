@@ -1,3 +1,9 @@
 .DS_Store
 __pycache__/
 _site/
+# Private inputs, record choices and rendering receipts live outside Git.
+bio.json
+biography.json
+selection.json
+current.json
+review.json

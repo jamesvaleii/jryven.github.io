@@ -97,6 +97,11 @@ class ContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "slug"):
             validate(self.doc)
 
+    def test_job_slug_cannot_reuse_another_records_private_id(self):
+        self.doc["identity"]["id"] = self.role["public_slug"]
+        with self.assertRaisesRegex(ValueError, "slug"):
+            project(self.doc, "website")
+
     def test_eligibility_and_publication_are_separate(self):
         self.doc["achievements"][0]["review"] = "withdrawn"
         self.assertEqual(project(self.doc, "website")["entries"][0]["highlights"], [])

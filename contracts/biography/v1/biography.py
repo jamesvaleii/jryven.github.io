@@ -1,6 +1,8 @@
 """Reference validation and read-only projections for the biography/v1 draft."""
 
 import json
+import os
+import stat
 from copy import deepcopy
 from datetime import date
 from graphlib import TopologicalSorter
@@ -10,6 +12,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 
 SCHEMA = json.loads(Path(__file__).with_name("biography.schema.json").read_text(encoding="utf-8"))
+OPERATOR_BIO = Path.home() / ".config/platform/operator/bio.json"
 VALIDATOR = Draft202012Validator(SCHEMA, format_checker=FormatChecker())
 ELIGIBLE = {"verified", "operator_verified", "verified_qualitative"}
 LINKS = {"skill_ids": "skills", "work_ids": "work_experience",
@@ -78,6 +81,8 @@ def validate(doc):
                     if end[:n] < start[:n]:
                         raise ValueError("Reversed date range")
             if "public_slug" in item:
+                if item["public_slug"] in kinds:
+                    raise ValueError("Public slug must be independent of private IDs")
                 if item["public_slug"] in slugs:
                     raise ValueError("Duplicate public slug")
                 slugs.add(item["public_slug"])
@@ -89,6 +94,39 @@ def validate(doc):
 
 def select(row, *fields):
     return {key: deepcopy(row[key]) for key in fields if key in row}
+
+
+def work_fields(job):
+    """Fields common to the website and both work section adapters."""
+    return select(job, "company", "job_title", "start", "end", "summary")
+
+
+def private_bytes(path):
+    """Accept an owner-only file or the read-only Linux platform installation."""
+    info = path.lstat()
+    mode = stat.S_IMODE(info.st_mode)
+    owned = info.st_uid == os.getuid() and mode in {0o400, 0o600}
+    protected = info.st_uid == 0 and info.st_gid == os.getgid() and mode == 0o440
+    if (path.resolve() != path or not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or not (owned or protected)):
+        raise ValueError("Expected a protected private file")
+    return path.read_bytes()
+
+
+def cover_letter_phone(path=OPERATOR_BIO):
+    """Private template input. Do not print it, log it or cache it with web output."""
+    try:
+        person = json.loads(private_bytes(path))
+        validate(person)
+        phones = [row["value"] for row in person.get("contact", [])
+                  if row["kind"] == "phone" and row.get("primary") is True
+                  and row["review"] == "approved" and row["visibility"] == "private"]
+        if len(phones) == 1 and phones[0].strip():
+            return phones[0]
+    except Exception:
+        # jsonschema errors can contain entire source records.
+        pass
+    raise ValueError("Expected one approved, primary private phone")
 
 
 def dated(row, item):
@@ -126,8 +164,7 @@ def project(doc, consumer, *, catalog=None):
 
     entries, employers = [], set()
     for job in jobs:
-        # These are the only job fields shared by the private and public views.
-        entry = select(job, "company", "job_title", "start", "end", "summary")
+        entry = work_fields(job)
         entry["currently_employed"] = job["end"] is None
         if public:
             entry.update(entry_id=job["public_slug"], highlights=highlights(job))
@@ -234,6 +271,15 @@ def _catalog_for(skills, catalog):
         if names and "synonyms" in term:
             term["synonyms"] = [s for s in term["synonyms"] if s.casefold() not in names]
     return result
+
+
+def skill_labels(skills, catalog):
+    """Resolve only selected personal skills in the catalog's display order."""
+    selected = {item["id"] for item in skills}
+    return {term["facet_id"]: (term["facet_name"], group["group_name"])
+            for group in _catalog_for(skills, catalog)["groups"]
+            for subgroup in group["subgroups"] for term in subgroup["facets"]
+            if term["facet_id"] in selected}
 
 
 def skill_views(skills, catalog):

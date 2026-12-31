@@ -1,0 +1,175 @@
+{
+  "schema_version": "biography/v1",
+  "revision": 1,
+  "identity": {
+    "id": "person_01",
+    "visibility": "public",
+    "review": "approved",
+    "name": "Alex Example",
+    "source_refs": [{ "source_id": "source_01", "locator": "/identity" }]
+  },
+  "contact": [
+    {
+      "id": "email_01",
+      "visibility": "professional",
+      "review": "approved",
+      "kind": "email",
+      "primary": true,
+      "value": "alex@example.invalid",
+      "source_refs": [{ "source_id": "source_01", "locator": "/contact/email" }]
+    }
+  ],
+  "narratives": [
+    {
+      "id": "summary_01",
+      "visibility": "professional",
+      "review": "approved",
+      "kind": "professional_summary",
+      "text": "I design maps that help riders find their stops and plan transfers.",
+      "source_refs": [{ "source_id": "source_01", "locator": "/summary" }]
+    },
+    {
+      "id": "focus_01",
+      "visibility": "public",
+      "review": "draft",
+      "kind": "current_focus",
+      "as_of": { "precision": "month", "year": 2026, "month": 9 },
+      "text": "I’m testing how people read station signs when a lift is out of service."
+    }
+  ],
+  "work_experience": [
+    {
+      "id": "role_01",
+      "visibility": "public",
+      "review": "approved",
+      "public_slug": "example-studio",
+      "company": "Example Studio",
+      "job_title": "Map Designer",
+      "start": { "precision": "month", "year": 2021, "month": 4 },
+      "end": { "precision": "month", "year": 2023, "month": 11 },
+      "summary": "Designed bus route maps for station signs and printed timetables.",
+      "skill_ids": ["map_design"],
+      "achievement_ids": ["gain_01", "gain_02"],
+      "source_refs": [
+        { "source_id": "source_01", "locator": "/work/studio" },
+        { "source_id": "source_02", "locator": "/staffing", "fields": ["start", "end"] }
+      ]
+    },
+    {
+      "id": "role_02",
+      "visibility": "professional",
+      "review": "approved",
+      "company": "Example Transit",
+      "job_title": "Cartographer",
+      "start": { "precision": "year", "year": 2024 },
+      "end": null,
+      "summary": "Maintain the regional rail map and draw detours for planned closures.",
+      "skill_ids": ["map_design"],
+      "source_refs": [{ "source_id": "source_01", "locator": "/work/transit" }]
+    }
+  ],
+  "education": [
+    {
+      "id": "degree_01",
+      "visibility": "professional",
+      "review": "approved",
+      "institution": "Example College",
+      "degree_name": "Bachelor of Arts",
+      "field_of_study": "Geography",
+      "source_refs": [{ "source_id": "source_01", "locator": "/education" }]
+    }
+  ],
+  "skills": [
+    {
+      "id": "map_design",
+      "visibility": "professional",
+      "review": "approved",
+      "proficiency": "Advanced",
+      "confidence_level": 8,
+      "since": "2021",
+      "last_used": "2025-Q2",
+      "source_refs": [{ "source_id": "source_01", "locator": "/skills/map_design" }]
+    }
+  ],
+  "expertise": [
+    {
+      "id": "expertise_01",
+      "visibility": "professional",
+      "review": "approved",
+      "name": "Transit cartography",
+      "skill_ids": ["map_design"],
+      "source_refs": [{ "source_id": "source_01", "locator": "/expertise/transit" }]
+    }
+  ],
+  "languages": [
+    {
+      "id": "language_01",
+      "visibility": "professional",
+      "review": "approved",
+      "language": "Spanish",
+      "fluency": "Conversational",
+      "source_refs": [{ "source_id": "source_01", "locator": "/languages/es" }]
+    }
+  ],
+  "interests": [
+    {
+      "id": "interest_01",
+      "visibility": "private",
+      "review": "draft",
+      "name": "Birdwatching"
+    }
+  ],
+  "projects": [
+    {
+      "id": "project_01",
+      "visibility": "professional",
+      "review": "approved",
+      "name": "Bus transfer guide",
+      "description": "Redrew transfer points so riders could see connecting routes at a glance.",
+      "work_ids": ["role_01"],
+      "skill_ids": ["map_design"],
+      "achievement_ids": ["gain_01"],
+      "source_refs": [{ "source_id": "source_02", "locator": "/guide" }]
+    }
+  ],
+  "achievements": [
+    {
+      "id": "gain_01",
+      "visibility": "public",
+      "review": "approved",
+      "text": "Cut the median time to find a transfer from 40 to 25 seconds in rider tests.",
+      "claim_ids": ["claim_01"],
+      "source_refs": [{ "source_id": "source_02", "locator": "/tests/transfers" }]
+    },
+    {
+      "id": "gain_02",
+      "visibility": "professional",
+      "review": "approved",
+      "text": "Reduced the time to update a route map from four hours to two.",
+      "claim_ids": ["claim_02"],
+      "source_refs": [{ "source_id": "source_02", "locator": "/production/updates" }]
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim_01",
+      "authority": "candidate_fact",
+      "evidence_type": "outcome",
+      "verification_status": "verified",
+      "text": "The rider study recorded median transfer lookup times of 40 seconds before the redesign and 25 seconds after.",
+      "source_refs": [{ "source_id": "source_02", "locator": "/tests/transfers" }]
+    },
+    {
+      "id": "claim_02",
+      "authority": "candidate_fact",
+      "evidence_type": "outcome",
+      "verification_status": "verified",
+      "text": "The studio log shows four hours per map update before the new template and two hours after.",
+      "source_refs": [{ "source_id": "source_02", "locator": "/production/updates" }]
+    }
+  ],
+  "sources": [
+    { "id": "source_01", "kind": "operator", "reference": "Synthetic profile questionnaire" },
+    { "id": "source_02", "kind": "document", "reference": "Synthetic studio project report" }
+  ]
+}

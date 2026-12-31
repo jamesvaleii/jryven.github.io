@@ -1,0 +1,400 @@
+{
+  "identity": {
+    "title": "Senior Software Engineer | Solutions Engineering | AI & Technical Leadership"
+  },
+  "contact": [
+    {
+      "kind": "email",
+      "value": "hello@jamesvaleii.com"
+    }
+  ],
+  "profiles": [
+    {
+      "network": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jamesvaleii/"
+    },
+    {
+      "network": "GitHub",
+      "url": "https://github.com/jamesvaleii"
+    }
+  ],
+  "narratives": [
+    {
+      "kind": "career_summary",
+      "text": "Senior software engineer and former agency founder with 15 years across enterprise content platforms and e-commerce, specializing in platform migration, API integration and CMS architecture. Has operated 100+ production websites across agency, e-commerce and content-platform roles, and is building agentic and local-inference tooling."
+    }
+  ],
+  "work_experience": [
+    {
+      "company": "Goop",
+      "job_title": "Technical Lead / PHP Engineer",
+      "start": {
+        "month": 8,
+        "precision": "month",
+        "year": 2022
+      },
+      "end": {
+        "month": 5,
+        "precision": "month",
+        "year": 2026
+      },
+      "summary": "Technical ownership and engineering leadership across GOOP's content and commerce ecosystem supporting 70M+ annual pageviews. Worked across WordPress/PHP, React, REST APIs, SaaS integrations and legacy systems while partnering with Product, Editorial, Design and Engineering teams.",
+      "entry_id": "goop",
+      "currently_employed": false,
+      "highlights": {
+        "editorial-self-service": "Eliminated a longstanding engineering bottleneck; architected flexible self-service CMS component system after previous solutions failed to gain adoption. Achieved 100% Editorial adoption within three months and reclaimed an estimated 97% of engineering capacity previously spent manually building articles.",
+        "content-gating": "Drove measurable e-commerce growth through content gating, creating the backend rules layer that unblocked frontend implementation. Increased account creation 625%, user logins 84% and average order value among converted users by $35, with 100K+ monthly authentication requests at 99.9% uptime.",
+        "shopify-migration": "Drove zero-downtime Shopify migration; served as WordPress integration lead and sole engineer bridging WordPress/Shopify custom plugin connecting Advanced Custom Fields, Shopify Storefront and Admin APIs and GOOP's legacy payment gateway.",
+        "issue-detection": "Improved platform quality and observability through automated testing and Rollbar/Grafana monitoring, reducing critical issue detection from hours to minutes and helping catch approximately 85% of issues before production."
+      }
+    },
+    {
+      "company": "No Borders Inc",
+      "job_title": "Senior Software Engineer",
+      "start": {
+        "month": 2,
+        "precision": "month",
+        "year": 2021
+      },
+      "end": {
+        "month": 8,
+        "precision": "month",
+        "year": 2022
+      },
+      "summary": "I was responsible for architecture, development, integrations and reliability across five e-commerce platforms serving 50,000+ monthly visitors and generating $5M+ in annual revenue.",
+      "entry_id": "no-borders",
+      "currently_employed": false,
+      "highlights": {
+        "catalog-automation": "Automated merchandising operations across 8,000+ SKUs, designing a CSV-to-WooCommerce workflow for products, variants, subscriptions, inventory and pricing that reduced daily manual management from 10–25% of working time to approximately 5%.",
+        "store-launches": "Led Product, Design and Business collaboration to launch two conversion-focused e-commerce sites, translating commercial objectives into content architecture, user experience and technical implementation."
+      }
+    },
+    {
+      "company": "Boiling Pot Media",
+      "job_title": "Founder & Software Engineer",
+      "start": {
+        "month": 4,
+        "precision": "month",
+        "year": 2014
+      },
+      "end": {
+        "month": 3,
+        "precision": "month",
+        "year": 2021
+      },
+      "summary": "Founded and grew a full-service digital agency from a solo operation into a six-person team spanning software engineering, design, content and administration. Led client discovery, technical architecture, engineering delivery, infrastructure, operations and team development across 125+ projects.",
+      "entry_id": "boiling-pot-media",
+      "currently_employed": false,
+      "highlights": {
+        "client-delivery": "Delivered 125+ client projects across multiple industries, including CMS, PIM, CRM, e-commerce, automation and self-service solutions for organizations across the US and internationally.",
+        "traffic-scale": "Scaled and maintained high-traffic client platforms, supporting sites receiving up to 1M+ daily visits through CDN implementation, caching, database optimisation and infrastructure tuning, with a target of sub-two-second page loads.",
+        "team-development": "Built and led a multidisciplinary team, hiring and mentoring engineers and other specialists while establishing coding standards, peer review practices and repeatable project workflows."
+      }
+    }
+  ],
+  "volunteer_experience": [
+    {
+      "organization": "Education for Employment Advisory Committee for KRESA",
+      "position": "Web Development Committee Chair",
+      "start": {
+        "year": 2017,
+        "precision": "year"
+      },
+      "end": {
+        "year": 2021,
+        "precision": "year"
+      }
+    },
+    {
+      "organization": "Community Development Act Advisory Committee, City of Kalamazoo",
+      "position": "Board Member",
+      "start": {
+        "year": 2012,
+        "precision": "year"
+      },
+      "end": {
+        "year": 2014,
+        "precision": "year"
+      }
+    },
+    {
+      "organization": "North American Students of Cooperation (NASCO) Properties",
+      "position": "Board Member",
+      "start": {
+        "year": 2007,
+        "precision": "year"
+      },
+      "end": {
+        "year": 2008,
+        "precision": "year"
+      }
+    },
+    {
+      "organization": "Kalamazoo Collective Housing (KCH)",
+      "position": "Co-Founder",
+      "start": {
+        "year": 2006,
+        "precision": "year"
+      },
+      "end": {
+        "year": 2011,
+        "precision": "year"
+      }
+    }
+  ],
+  "education": [
+    {
+      "institution": "Western Michigan University",
+      "degree_name": "Bachelor of Science",
+      "degree_type": "bachelor",
+      "field_of_study": "Double Major: Urban & Regional Planning and Rhetoric & Writing"
+    }
+  ],
+  "skills": [
+    {
+      "name": "PHP",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "Python",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "JavaScript",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "TypeScript",
+      "category": "Programming Languages"
+    },
+    {
+      "name": "SQL",
+      "category": "Programming Languages",
+      "since": "2013"
+    },
+    {
+      "name": "React",
+      "category": "Frameworks & Libraries"
+    },
+    {
+      "name": "Node.js",
+      "category": "Frameworks & Libraries"
+    },
+    {
+      "name": "FastAPI",
+      "category": "Frameworks & Libraries",
+      "since": "2025"
+    },
+    {
+      "name": "Docker",
+      "category": "Infrastructure & DevOps"
+    },
+    {
+      "name": "CI/CD Pipelines",
+      "category": "Infrastructure & DevOps",
+      "since": "2018"
+    },
+    {
+      "name": "Grafana",
+      "category": "Infrastructure & DevOps",
+      "since": "2023"
+    },
+    {
+      "name": "Prometheus",
+      "category": "Infrastructure & DevOps",
+      "since": "2025"
+    },
+    {
+      "name": "LLM",
+      "category": "AI/ML Tooling",
+      "since": "2025"
+    },
+    {
+      "name": "MCP",
+      "category": "AI/ML Tooling"
+    },
+    {
+      "name": "Qdrant",
+      "category": "AI/ML Tooling"
+    },
+    {
+      "name": "RAG",
+      "category": "AI/ML Tooling"
+    },
+    {
+      "name": "WordPress",
+      "category": "Platforms & Design Tools"
+    },
+    {
+      "name": "Shopify (Storefront/Admin API, Hydrogen)",
+      "category": "Platforms & Design Tools"
+    },
+    {
+      "name": "WooCommerce",
+      "category": "Platforms & Design Tools",
+      "since": "2014"
+    },
+    {
+      "name": "Headless Architecture",
+      "category": "Platforms & Design Tools",
+      "since": "2020"
+    },
+    {
+      "name": "REST API Design",
+      "category": "Platforms & Design Tools",
+      "since": "2016"
+    },
+    {
+      "name": "Technical Writing",
+      "category": "Professional & Leadership Skills",
+      "since": "2013"
+    },
+    {
+      "name": "Mentoring",
+      "category": "Professional & Leadership Skills",
+      "since": "2014"
+    },
+    {
+      "name": "Project Scoping",
+      "category": "Professional & Leadership Skills",
+      "since": "2013"
+    }
+  ],
+  "expertise": [
+    {
+      "name": "Solutions Architecture",
+      "skills": [
+        "Headless Architecture",
+        "REST API Design"
+      ],
+      "example": "Designed a reusable component system that let editors build articles independently. The entire editorial team adopted it within three months."
+    },
+    {
+      "name": "Full-Stack Engineering",
+      "skills": [
+        "PHP",
+        "JavaScript",
+        "React"
+      ],
+      "example": "Connected React components to server-side access rules and analytics to measure how content gating affected signups and purchases."
+    },
+    {
+      "name": "Technical Discovery",
+      "skills": [
+        "Project Scoping"
+      ],
+      "example": "Led discovery with clients and scoped the technical work for an agency that delivered more than 125 projects."
+    },
+    {
+      "name": "AI & Agentic Workflows",
+      "skills": [
+        "LLM"
+      ],
+      "example": "Built a pipeline that cleans and groups chat exports, then uses Ollama and Qdrant to make past conversations searchable."
+    },
+    {
+      "name": "Technical Leadership & Mentoring",
+      "skills": [
+        "Mentoring"
+      ],
+      "example": "Hired and mentored engineers and established shared practices for code review and delivery across a multidisciplinary team."
+    },
+    {
+      "name": "Systems Integration & APIs",
+      "skills": [
+        "REST API Design"
+      ],
+      "example": "Connected WordPress, Shopify and an existing payment gateway during a migration that kept the store online."
+    },
+    {
+      "name": "Engineering Automation",
+      "skills": [
+        "CI/CD Pipelines"
+      ],
+      "example": "Automated catalog updates for over 8,000 SKUs, bringing daily manual work down to about 5% of working time."
+    },
+    {
+      "name": "E-commerce & CMS Architecture",
+      "skills": [
+        "WooCommerce",
+        "WordPress"
+      ],
+      "example": "Managed architecture, integrations and reliability for five e-commerce platforms serving more than 50,000 visitors a month."
+    },
+    {
+      "name": "Performance & Observability",
+      "skills": [
+        "Grafana"
+      ],
+      "example": "Used Rollbar and Grafana to cut the time to detect critical issues from hours to minutes."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Toggle Admin Toolbar WordPress Plugin",
+      "type": "project",
+      "format": "application",
+      "description": "Published WordPress plugin enabling users to toggle visibility of the WordPress admin toolbar."
+    },
+    {
+      "title": "AI Observability Stack",
+      "type": "project",
+      "format": "application",
+      "description": "Open-source observability stack supporting AI and agentic engineering workflows."
+    },
+    {
+      "title": "Sprint-Guided Code Gen Workflow",
+      "type": "project",
+      "format": "application",
+      "description": "Open-source workflow for structured, sprint-guided code generation and agent-assisted software delivery."
+    },
+    {
+      "title": "Qdrant Embedding Pipeline",
+      "type": "project",
+      "format": "application",
+      "description": "An open-source RAG pipeline that turns AI chat exports into a searchable knowledge base using Ollama and Qdrant. Its four stages are structural cleaning, deduplication, semantic clustering and LLM synthesis."
+    },
+    {
+      "title": "Content Gating",
+      "type": "project",
+      "format": "case_study",
+      "description": "Growth-facing React content-gating work connecting backend rules, frontend delivery, analytics, account creation, login behavior, and average order value."
+    },
+    {
+      "title": "Editorial Self-Service CMS",
+      "type": "project",
+      "format": "case_study",
+      "description": "Self-service editorial interface work that reversed failed adoption attempts and removed recurring custom-page implementation work from engineers and product management."
+    },
+    {
+      "title": "Production Platform Ownership",
+      "type": "project",
+      "format": "case_study",
+      "description": "Ownership and maintenance of a complex production web platform spanning WordPress/PHP, React, SaaS/API integrations, REST endpoints, and legacy code."
+    },
+    {
+      "title": "E-Commerce Workflow Automation",
+      "type": "project",
+      "format": "case_study",
+      "description": "Automation and integrations for product management, catalog synchronization, order processing, and daily operations."
+    },
+    {
+      "title": "Local AI Systems Environment",
+      "type": "project",
+      "format": "case_study",
+      "description": "Local AI environment for task-specific inference endpoints, workflow orchestration, repo embeddings, RAG assets, and reviewable agentic workflows."
+    },
+    {
+      "title": "Client Delivery And Stakeholder Discovery",
+      "type": "project",
+      "format": "case_study",
+      "description": "Agency ownership, client discovery, technical delivery, stakeholder communication, and legal-sector workflow projects."
+    },
+    {
+      "title": "agent harness",
+      "type": "project",
+      "status": "active",
+      "description": "Agent tooling in development for OpenClaw, OpenCode and Claude Code. The design includes shared instructions, an adversarial review protocol and a cross-harness session manager."
+    }
+  ]
+}

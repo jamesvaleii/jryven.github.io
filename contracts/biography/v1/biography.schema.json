@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:biography:v1",
+  "title": "Biography v1 (draft)",
+  "description": "Private, revisioned biography of one person. Publish only the approved fields of a consumer projection.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "revision", "identity"],
+  "properties": {
+    "schema_version": { "const": "biography/v1" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "identity": { "$ref": "#/$defs/identity" },
+    "contact": { "type": "array", "items": { "$ref": "#/$defs/contact" } },
+    "profiles": { "type": "array", "items": { "$ref": "#/$defs/profile" } },
+    "narratives": { "type": "array", "items": { "$ref": "#/$defs/narrative" } },
+    "work_experience": { "type": "array", "items": { "$ref": "#/$defs/work" } },
+    "volunteer_experience": { "type": "array", "items": { "$ref": "#/$defs/volunteer" } },
+    "education": { "type": "array", "items": { "$ref": "#/$defs/education" } },
+    "certifications": { "type": "array", "items": { "$ref": "#/$defs/certification" } },
+    "skills": { "type": "array", "items": { "$ref": "#/$defs/skill" } },
+    "expertise": { "type": "array", "items": { "$ref": "#/$defs/expertise" } },
+    "languages": { "type": "array", "items": { "$ref": "#/$defs/language" } },
+    "projects": { "type": "array", "items": { "$ref": "#/$defs/project" } },
+    "achievements": { "type": "array", "items": { "$ref": "#/$defs/achievement" } },
+    "publications": { "type": "array", "items": { "$ref": "#/$defs/publication" } },
+    "awards": { "type": "array", "items": { "$ref": "#/$defs/award" } },
+    "interests": { "type": "array", "items": { "$ref": "#/$defs/interest" } },
+    "claims": { "type": "array", "items": { "$ref": "#/$defs/claim" } },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$" },
+    "text": { "type": "string", "pattern": "\\S" },
+    "plainText": { "type": "string", "pattern": "^(?![\\s\\S]*[<>])(?=[\\s\\S]*\\S)" },
+    "date": {
+      "description": "Supply exactly the known calendar parts. Validate calendar days and chronological order separately.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["precision", "year"],
+      "properties": {
+        "precision": { "enum": ["year", "month", "day"] },
+        "year": { "type": "integer", "minimum": 1000, "maximum": 2999 },
+        "month": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "day": { "type": "integer", "minimum": 1, "maximum": 31 }
+      },
+      "oneOf": [
+        { "properties": { "precision": { "const": "year" } }, "maxProperties": 2 },
+        { "properties": { "precision": { "const": "month" } }, "required": ["month"], "maxProperties": 3 },
+        { "properties": { "precision": { "const": "day" } }, "required": ["month", "day"] }
+      ]
+    },
+    "source": {
+      "description": "Private provenance. A reference identifies a source snapshot or an authored decision, never an attachment to publish.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "reference"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "kind": { "enum": ["resume-machine", "application-helper", "operator", "document", "other"] },
+        "reference": { "$ref": "#/$defs/text" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "sourceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "locator"],
+      "properties": {
+        "source_id": { "$ref": "#/$defs/id" },
+        "locator": { "$ref": "#/$defs/text" },
+        "fields": {
+          "description": "Top-level fields supported by this source. Omit for a whole record.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/id" },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "record": {
+      "description": "Only approved records are eligible for a projection. Private records, source references and evidence stay inside the trust boundary.",
+      "type": "object",
+      "required": ["id", "visibility", "review"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "visibility": { "enum": ["private", "professional", "public"] },
+        "review": { "enum": ["draft", "approved", "withdrawn"] },
+        "source_refs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" }, "uniqueItems": true, "minItems": 1 }
+      },
+      "if": { "properties": { "review": { "const": "approved" } } },
+      "then": { "required": ["source_refs"] }
+    },
+    "identity": {
+      "description": "One person. The stable id survives a name change.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "given_name": { "$ref": "#/$defs/text" },
+        "family_name": { "$ref": "#/$defs/text" },
+        "preferred_name": { "$ref": "#/$defs/text" },
+        "pronouns": { "$ref": "#/$defs/text" },
+        "title": { "$ref": "#/$defs/text" },
+        "image": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      },
+      "unevaluatedProperties": false
+    },
+    "contact": {
+      "description": "One independently reviewed channel or address. At most one primary per kind.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["email", "phone", "website", "address"] },
+        "primary": { "type": "boolean" },
+        "value": { "$ref": "#/$defs/text" },
+        "address": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["country"],
+          "properties": {
+            "line1": { "$ref": "#/$defs/text" },
+            "line2": { "$ref": "#/$defs/text" },
+            "city": { "$ref": "#/$defs/text" },
+            "region": { "$ref": "#/$defs/text" },
+            "postal_code": { "$ref": "#/$defs/text" },
+            "country": { "$ref": "#/$defs/text" }
+          }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "address" } } },
+      "then": { "required": ["address"], "not": { "required": ["value"] } },
+      "else": { "required": ["value"], "not": { "required": ["address"] } },
+      "unevaluatedProperties": false
+    },
+    "profile": {
+      "description": "One external professional identity.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["network", "url"],
+      "properties": {
+        "network": { "$ref": "#/$defs/text" },
+        "username": { "$ref": "#/$defs/text" },
+        "aliases": {
+          "description": "Alternative addresses for the same profile. Use url in consumer output.",
+          "type": "array", "uniqueItems": true,
+          "items": { "type": "string", "format": "uri", "pattern": "^https?://" }
+        },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      },
+      "unevaluatedProperties": false
+    },
+    "narrative": {
+      "description": "Authored variants. Use distinct ids for different lengths, locales and audiences.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "biography",
+            "professional_summary",
+            "career_summary",
+            "professional_profile",
+            "values",
+            "current_focus",
+            "goals",
+            "philosophy",
+            "working_style",
+            "influences",
+            "personal_history"
+          ]
+        },
+        "text": { "$ref": "#/$defs/text" },
+        "locale": { "$ref": "#/$defs/text" },
+        "variant": { "$ref": "#/$defs/text" },
+        "as_of": { "$ref": "#/$defs/date" },
+        "claim_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+      },
+      "unevaluatedProperties": false
+    },
+    "work": {
+      "description": "One employer, position and period. Null end means current. An omitted end means unknown and is allowed only before approval.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["company", "job_title", "start"],
+      "properties": {
+        "public_slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "company": { "$ref": "#/$defs/plainText" },
+        "job_title": { "$ref": "#/$defs/plainText" },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+        "summary": { "$ref": "#/$defs/plainText" },
+        "industry": { "$ref": "#/$defs/text" },
+        "domain": { "$ref": "#/$defs/text" },
+        "is_remote": { "type": "boolean" },
+        "location": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "operator_alias": { "$ref": "#/$defs/text" },
+        "skill_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "achievement_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "claim_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+      },
+      "allOf": [
+        { "if": { "properties": { "review": { "const": "approved" } } }, "then": { "required": ["end"] } },
+        {
+          "if": { "properties": { "review": { "const": "approved" }, "visibility": { "const": "public" } } },
+          "then": { "required": ["public_slug", "summary"] }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "volunteer": {
+      "description": "Service roles remain distinct from paid employment.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["organization", "position"],
+      "properties": {
+        "organization": { "$ref": "#/$defs/text" },
+        "position": { "$ref": "#/$defs/text" },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" },
+        "summary": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "location": { "$ref": "#/$defs/text" },
+        "skill_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "achievement_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+      },
+      "unevaluatedProperties": false
+    },
+    "education": {
+      "description": "Omit unknown dates and completion details. Preserve the institution, degree and field separately.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["institution"],
+      "properties": {
+        "institution": { "$ref": "#/$defs/text" },
+        "degree_name": { "$ref": "#/$defs/text" },
+        "degree_type": { "$ref": "#/$defs/text" },
+        "field_of_study": { "$ref": "#/$defs/text" },
+        "completion_status": { "$ref": "#/$defs/text" },
+        "honors": { "$ref": "#/$defs/text" },
+        "score": { "$ref": "#/$defs/text" },
+        "courses": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" },
+        "summary": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "location": { "$ref": "#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    },
+    "certification": {
+      "description": "Credentials and formal certifications.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name", "issuer"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "issuer": { "$ref": "#/$defs/text" },
+        "date": { "$ref": "#/$defs/date" },
+        "expires": { "$ref": "#/$defs/date" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" }
+      },
+      "unevaluatedProperties": false
+    },
+    "skill": {
+      "description": "A personal skill identified by facet_id. The catalog supplies defaults unless an explicit personal term is provided.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["proficiency"],
+      "dependentRequired": {
+        "catalog_extension": ["facet_name", "facet_type", "index_placement"]
+      },
+      "properties": {
+        "proficiency": { "$ref": "#/$defs/text" },
+        "facet_name": { "$ref": "#/$defs/text" },
+        "facet_type": { "$ref": "#/$defs/text" },
+        "catalog_extension": { "description": "Introduce a term missing from the source catalog.", "const": true },
+        "years_experience": { "type": "integer", "minimum": 0 },
+        "index_placement": {
+          "description": "Preserve a personal index grouping that differs from the catalog without changing the skill identity.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group_id", "subgroup_id"],
+          "properties": {
+            "group_id": { "$ref": "#/$defs/id" },
+            "subgroup_id": { "$ref": "#/$defs/id" }
+          }
+        },
+        "experience_level": { "$ref": "#/$defs/text" },
+        "confidence_level": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "since": { "type": "string", "pattern": "^[12][0-9]{3}$" },
+        "last_used": { "type": "string", "pattern": "^[12][0-9]{3}(-Q[1-4])?$" },
+        "skill_training": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "claim_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }
+      },
+      "unevaluatedProperties": false
+    },
+    "expertise": {
+      "description": "An area of practice supported by specific personal skills.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name", "skill_ids"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "skill_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true, "minItems": 1 },
+        "unit_id": { "$ref": "#/$defs/id" }
+      },
+      "unevaluatedProperties": false
+    },
+    "language": {
+      "description": "A human language and an attested level of fluency.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["language", "fluency"],
+      "properties": { "language": { "$ref": "#/$defs/text" }, "fluency": { "$ref": "#/$defs/text" } },
+      "unevaluatedProperties": false
+    },
+    "project": {
+      "description": "A project can span jobs. Include a case study only when the account has been reviewed for the same audience.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "status": {
+          "description": "Current project state, such as in_development. Independent of the record's review and publication settings.",
+          "$ref": "#/$defs/text"
+        },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "type": { "$ref": "#/$defs/text" },
+        "roles": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "entity": { "$ref": "#/$defs/text" },
+        "keywords": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "start": { "$ref": "#/$defs/date" },
+        "end": { "$ref": "#/$defs/date" },
+        "work_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "skill_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "achievement_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "claim_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "case_study": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context", "problem", "action", "impact"],
+          "properties": {
+            "context": { "$ref": "#/$defs/text" },
+            "problem": { "$ref": "#/$defs/text" },
+            "action": { "$ref": "#/$defs/text" },
+            "impact": { "$ref": "#/$defs/text" }
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "achievement": {
+      "description": "Reusable wording for a result. Approval requires eligible candidate facts for every linked claim.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["text", "claim_ids"],
+      "properties": {
+        "text": { "$ref": "#/$defs/plainText" },
+        "claim_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true, "minItems": 1 }
+      },
+      "unevaluatedProperties": false
+    },
+    "publication": {
+      "description": "A published work.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "publisher": { "$ref": "#/$defs/text" },
+        "release_date": { "$ref": "#/$defs/date" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https?://" },
+        "summary": { "$ref": "#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    },
+    "award": {
+      "description": "Professional or community recognition.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["title"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "awarder": { "$ref": "#/$defs/text" },
+        "date": { "$ref": "#/$defs/date" },
+        "summary": { "$ref": "#/$defs/text" }
+      },
+      "unevaluatedProperties": false
+    },
+    "interest": {
+      "description": "A genuine interest, independent of professional expertise.",
+      "type": "object",
+      "$ref": "#/$defs/record",
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "keywords": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true }
+      },
+      "unevaluatedProperties": false
+    },
+    "claim": {
+      "description": "Internal evidence only. The id corresponds to the existing evidence_id.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "authority", "evidence_type", "verification_status", "text", "source_refs"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "authority": { "enum": ["candidate_fact", "candidate_preference", "restriction"] },
+        "evidence_type": { "enum": ["outcome", "demonstrated_project", "responsibility", "preference", "restriction"] },
+        "verification_status": {
+          "enum": [
+            "operator_verified",
+            "verified",
+            "verified_qualitative",
+            "pending_operator_confirmation",
+            "restricted_unverified"
+          ]
+        },
+        "text": { "$ref": "#/$defs/text" },
+        "entities": { "type": "array", "items": { "$ref": "#/$defs/text" }, "uniqueItems": true },
+        "extends": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "notes": { "$ref": "#/$defs/text" },
+        "source_refs": { "type": "array", "items": { "$ref": "#/$defs/sourceRef" }, "uniqueItems": true, "minItems": 1 }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "authority": { "const": "candidate_fact" },
+            "evidence_type": { "enum": ["outcome", "demonstrated_project", "responsibility"] }
+          }
+        },
+        {
+          "properties": { "authority": { "const": "restriction" }, "evidence_type": { "const": "restriction" } }
+        },
+        {
+          "properties": { "authority": { "const": "candidate_preference" }, "evidence_type": { "const": "preference" } }
+        }
+      ]
+    }
+  }
+}

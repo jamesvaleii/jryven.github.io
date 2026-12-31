@@ -1,54 +1,29 @@
----
-type: readme
----
+# jamesvaleii.com
 
-# James Valeii - Personal Website
+The site presents selected professional information as JSON. A future design can render the same responses.
 
-Static HTML portfolio website showcasing professional experience, technical competencies, and personal biography. Built with semantic HTML5, consolidated CSS, and minimal JavaScript for optimal performance and accessibility.
+| Path | Response |
+| --- | --- |
+| `/` and `/biography.json` | Professional biography with [named collections](documentation/user/guide.md) such as `skills["node-js"]` |
+| `/experience.json` | Application Helper work experience with ordered `entries` |
+| `/resume.json` | [JSON Resume](https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json) work section |
 
-## Features
+[site.json](site.json) is a filtered snapshot for release. Keep the private biography, record selection and receipts outside this repository. Correct facts at their origin and regenerate the snapshot using the [private rendering workflow](documentation/development/abstract.md).
 
-- **Semantic HTML5** - Proper header, main, footer structure
-- **Consolidated CSS** - Single stylesheet for all pages
-- **Print-optimized CV** - Custom print styling and popup functionality
-- **Responsive Design** - Mobile-first flexbox grid system
-- **React Components** - Interactive elements for enhanced UX
+## Preview the release snapshot
 
-## Local Development
+Use Python 3.10 or later. The public build uses only the standard library.
 
-### Start Development Server
-```bash
-# Python 3
-python3 -m http.server 8000
-
-# Python 2 (fallback)
-python -m SimpleHTTPServer 8000
-
-# Node.js alternative
-npx http-server
+```sh
+python3 -m unittest -v
+python3 feed.py build
+python3 feed.py serve --port 8000
 ```
 
-### View Site
-Open [http://localhost:8000](http://localhost:8000) in your browser
+Read [the local biography](http://127.0.0.1:8000/biography.json). Restart the preview after replacing the snapshot. The server exposes only the four paths in the table.
 
-### File Structure
-```
-├── index.html          # Homepage
-├── about.html          # Biography
-├── cv.html             # Curriculum Vitae
-├── styles.css          # Consolidated stylesheet
-├── styles/             # Individual CSS files (fonts, print)
-├── scripts/            # JavaScript components
-├── fonts/              # Web font files
-└── images/             # Site assets
-```
+## Publication
 
-## Deployment
+The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the five files built under `_site/` from main. Select GitHub Actions as the Pages source before release. Review the [release checks](documentation/development/roadmap.md).
 
-Hosted on GitHub Pages at [jamesvaleii.com](https://jamesvaleii.com)
-
-# TODO
-
-- [ ] Query recent data (such as 'reads') from DB
-- [ ] Identify a better featured image for SEO
-- [ ] Create a favicon
+Use `/biography.json` for API clients. GitHub Pages serves the same bytes through `index.html` at the root with a `text/html` header. A host with header control can serve the root as `application/json`, as the local preview does.

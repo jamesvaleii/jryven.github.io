@@ -1,76 +1,15 @@
----
-id: user-guide-0-career-jamesvaleii.com
-title: User Guide
-description: How to use 0-career-jamesvaleii.com
-last_updated: 2025-12-02
-version: 2.2.0
-audience: end-users
----
+# Read the feeds
 
-# User Guide
+Use `GET /biography.json` for the full public presentation. The root serves the same JSON body. Read `work_experience` for roles and `achievements` for results. Empty optional sections, including `certifications`, are omitted.
 
-Complete guide for using 0-career-jamesvaleii.com.
+The biography uses named objects throughout. Use `contact.email` for the selected email and `profiles.github.url` for the canonical GitHub link. A narrative is keyed by its purpose. Work experience uses the public job slug. Dates use the known precision, such as `2022-08` for a month or `2021` for a year.
 
-## Quick Start
+Read a skill by its slug, such as `skills["node-js"]` or `skills.fastapi`. The entry has a display name, category and optional `since` year. Areas of expertise include related skills under the same keys and may include a short example.
 
-Add quick start instructions here.
+Projects use public title slugs, such as `projects["agent-harness"]`. Each entry has a title, type and description. The optional format distinguishes an application from a case study. A missing status means no lifecycle state was provided. The website exposes a subset of Voyante's project fields.
 
-## Features
+Use `GET /experience.json` to read the Application Helper work section. Iterate over `entries` in display order. Each job has a stable `entry_id`, `company`, `job_title`, `start`, `end`, `currently_employed`, `summary` and plain-text `highlights`. Dates carry a numeric year and, where known, month and day. The `precision` field indicates which parts are known. An ongoing job has a null end date.
 
-### Feature 1
+Use `GET /resume.json` to consume the same experience as a JSON Resume `work` array. The projection maps company to `name`, title to `position` and dates to `startDate` and `endDate` in ISO format. Current jobs omit `endDate`. The summaries and highlights are identical in both formats.
 
-Description of feature 1.
-
-How to use:
-
-1. Step 1
-2. Step 2
-3. Step 3
-
-### Feature 2
-
-Description of feature 2.
-
-## Common Tasks
-
-### Task 1
-
-Instructions for completing Task 1.
-
-### Task 2
-
-Instructions for completing Task 2.
-
-## Troubleshooting
-
-### Issue 1
-
-**Problem:** Description of issue 1
-
-**Solution:** How to fix it
-
-### Issue 2
-
-**Problem:** Description of issue 2
-
-**Solution:** How to fix it
-
-## FAQ
-
-**Q: Question 1?**
-
-A: Answer 1
-
-**Q: Question 2?**
-
-A: Answer 2
-
-## Getting Help
-
-- Email: support@example.com
-- Documentation: [Main Documentation](../README.md)
-- Development: [Development Guide](../development/abstract.md)
-
----
-
-**Last Updated:** 2025-12-02
+These are public work sections. A full Application Helper source also needs private applicant details and an attachment binding. Keep those separate.

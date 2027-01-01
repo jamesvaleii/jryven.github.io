@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>James Ryven Valeii - Portfolio &amp; Resume</title>
+  <meta name="description" content="Portfolio and professional resume of James Ryven Valeii, showcasing software development projects, education, and work experience.">
+  <meta name="keywords" content="James Valeii, software developer, portfolio, resume, web development, programming">
+  <meta name="author" content="James Valeii">
+  <meta property="og:title" content="James Ryven Valeii - Portfolio &amp; Resume">
+  <meta property="og:description" content="Portfolio and professional resume of James Ryven Valeii, showcasing software development projects, education, and work experience.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jamesvaleii.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="James Ryven Valeii - Portfolio &amp; Resume">
+  <meta name="twitter:description" content="Portfolio and professional resume of James Ryven Valeii, showcasing software development projects, education, and work experience.">
+  <link rel="canonical" href="https://jamesvaleii.com/">
+  <meta http-equiv="Cache-control" content="no-cache">
+  <style>
+    * { box-sizing:border-box }
+    :root {
+      --ink:#202b2a; --accent:#14594b; --muted:#586461; --rule:#dcded8;
+      --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+      --serif:Georgia,"Times New Roman",serif;
+      font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      color:var(--ink); background:#f7f7f3; color-scheme:light;
+    }
+    body { width:min(1100px,91%); margin:0 auto 60px }
+    a { color:inherit; text-underline-offset:.2em }
+    button { font:inherit; padding:0; border:none; background:none; color:inherit; cursor:pointer }
+    button, .actions, .brand, .intro, .tools, .modes, nav, .mast, .contacts { display:flex; align-items:center }
+    button, .actions, .tools, .modes { gap:8px }
+    button { justify-content:center; line-height:1.3; border-radius:6px }
+    button:hover { background:#f0f3ee; color:var(--accent) }
+    :focus-visible { outline:3px solid #43857c; outline-offset:3px }
+    svg { width:17px; height:17px; stroke:currentColor; stroke-width:1.75; fill:none; stroke-linecap:round; stroke-linejoin:round }
+    .mast { gap:32px; padding:34px 2px 30px }
+    .brand { margin-right:auto; color:#1b2926; text-decoration:none }
+    .brand b { font:normal 34px/1.18 var(--serif); letter-spacing:-1.35px }
+    .brand small { display:block; font-size:14px; color:var(--muted); line-height:1.7 }
+    nav { gap:26px; font-size:15px; font-weight:520 }
+    nav a { text-decoration:none; color:var(--muted); padding:7px 0; border-bottom:2px solid transparent }
+    nav a:hover,nav [aria-current] { color:var(--accent); border-color:var(--accent) }
+    nav [aria-current] { font-weight:650 }
+    .modes { border:1px solid #d6dad3; padding:4px; border-radius:10px; gap:2px; background:#fff }
+    .modes button { padding:10px 15px; font-size:14px; font-weight:550; color:#46534f; white-space:nowrap }
+    .modes button[aria-pressed=true] { color:white; background:var(--accent) }
+    main { background:white; border-radius:12px; border:1px solid var(--rule); box-shadow:0 2px 5px #17231f06 }
+    .toolbar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center;
+      border-radius:12px 12px 0 0; padding:0 18px 0 24px; min-height:59px; background:#fcfdfa; border-bottom:1px solid #e3e6df }
+    .filename { display:flex; align-items:center; gap:10px; margin:0; font:600 14px var(--mono); color:#32423e }
+    .filename svg { width:20px; height:20px; color:var(--accent) }
+    .actions { gap:5px }
+    .actions button, .print-action { padding:8px 10px; color:#43534e; font-size:13px; font-weight:520 }
+    .actions button:hover,.print-action:hover { background:#ebf0eb }
+    .actions button + button:before { content:""; height:16px; border-left:1px solid #dfe3dc; position:relative; left:-13px }
+    pre { margin:0; padding:20px 24px 26px 0; font:15px/1.7 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere;
+      --gutter:64px; font-variant-ligatures:none; color:#4e5c68; tab-size:2 }
+    pre:not(.rich) { padding-left:24px }
+    .line { position:relative; display:block; padding-left:calc(var(--gutter) + 29px + var(--depth)*2ch); min-height:1.7em }
+    .line:hover { background:#f6f8f6 }
+    .line:before { content:attr(data-n); user-select:none; position:absolute; inset:0 auto 0 0; width:var(--gutter); box-sizing:border-box;
+      padding-right:14px; font-size:13px; line-height:1.965; text-align:right; color:#818d94; border-right:1px solid #eeefec }
+    .line:after { content:""; position:absolute; inset:0 auto 0 calc(var(--gutter) + 29px); width:calc(var(--depth)*2ch);
+      background:repeating-linear-gradient(to right,#ebeeeb 0 1px,transparent 1px 2ch); pointer-events:none }
+    .fold { position:absolute; z-index:0; left:calc(var(--gutter) + 3px); top:0; width:23px; height:1.7em; color:#72817e }
+    .fold svg { width:14px; height:14px; stroke-width:2 }
+    .fold[aria-expanded=false] svg { transform:rotate(-90deg) }
+    .key { color:#484ba2 }
+    .string { color:#086d56 }
+    .string a { text-decoration:underline; text-decoration-thickness:1px; text-decoration-color:#a1cbbf }
+    .string a:hover { text-decoration-color:currentColor }
+    .folded { color:#69777e; font-size:.88em }
+    .paper { max-width:866px; padding:56px 54px 72px; margin:auto; line-height:1.48; color:#222f2e }
+    .nameplate h1 { margin:0; font:normal 44px/1.16 var(--serif); letter-spacing:-.035em }
+    .paper p { margin:0 }
+    .title { font-size:1.06em; padding:.35em 0; font-weight:500 }
+    .contacts { gap:1.25em; flex-wrap:wrap; color:var(--accent); font-size:.92em }
+    .nameplate { padding-bottom:1.25em; border-bottom:2px solid var(--accent); margin-bottom:1.25em }
+    .paper h2 { font:normal 1.54em/1.2 var(--serif); color:var(--accent); margin:1.3em 0 .7em; padding-bottom:.25em; border-bottom:1px solid var(--rule) }
+    .paper h3 { font-size:1.04em; margin:0; font-weight:680 }
+    .paper h3 span { font-weight:450; font-size:.98em }
+    .paper h3 span:not(:empty):before { content:" / "; color:#7b8682; margin-right:.16em }
+    .intro { justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:.36em }
+    .dates, .related { font-size:.9em; color:#435551; font-variant-numeric:tabular-nums; white-space:nowrap }
+    .paper ul { margin:.55em 0 1.2em; padding-left:1.25em }
+    .paper li { margin-top:.35em }
+    .paper li::marker { color:var(--accent) }
+    .paper dl { margin:0 }
+    .paper dl div { display:grid; grid-template-columns:30% auto; gap:1em; margin:.4em 0 }
+    .paper dt { font-weight:600 }
+    .paper dd { margin:0 }
+    .examples > div { margin-bottom:.75em }
+    .paper .related { white-space:normal; margin-top:.14em; font-style:italic }
+    [hidden], .paper, .paper-tools, .print-action, .printing .code-tools, .printing pre, .printing .actions { display:none }
+    .printing .paper { display:block }
+    .printing .paper-tools,.printing .print-action { display:flex }
+    .printing main { max-width:930px; margin:auto }
+    @media screen and (max-width:860px) {
+      .mast { gap:20px } .modes button { padding:10px } nav { gap:16px }
+      .brand b { font-size:29px }
+      .paper { padding:40px 6% }
+    }
+    @media screen and (max-width:740px) {
+      body { width:94% } .mast { display:grid; grid-template-columns:auto 1fr; gap:18px 10px; padding:22px 4px 18px }
+      .brand { grid-column:1/-1 } nav { font-size:14px; gap:18px } .modes { justify-self:end; padding:3px }
+      .modes button { padding:9px 11px; font-size:13px; gap:6px }
+      .toolbar { min-height:52px; padding:0 8px 0 14px } .filename { gap:7px; font-size:13px }
+      .actions button { width:37px; height:37px; padding:6px; gap:0 }
+      .actions span, .actions button + button:before { display:none }
+      .print-action { font-size:12px; padding:8px 6px }
+      pre { --gutter:38px; font-size:13px; padding:14px 12px 18px 0 }
+      .line:before { padding-right:7px; font-size:11px; line-height:2 }
+      .line { padding-left:calc(var(--gutter) + 23px + var(--depth)*1.4ch) }
+      .line:after { display:none } .fold { left:var(--gutter); width:21px }
+      .paper { font-size:15px; padding:26px 6% 40px } .nameplate h1 { font-size:32px }
+      .intro,.paper dl div { display:block } .paper dl div { margin-bottom:.7em }
+      .contacts { gap:.5em 1em }
+    }
+    @media screen and (max-width:390px) {
+      .modes button { padding:9px 8px } .modes svg,.paper-tools svg { display:none }
+      .paper-tools { font-size:12px; font-family:inherit } .print-action { gap:4px }
+    }
+    @page { margin:15mm 16mm }
+    @media print {
+      :root { background:white }
+      body, main, .printing main { margin:0; width:auto; max-width:none; border:none; box-shadow:none }
+      .mast,.toolbar,pre { display:none !important }
+      .paper { display:block; padding:0; max-width:none; font-size:10pt; line-height:1.35; color:#151c1b }
+      .nameplate h1 { font-size:27pt }
+      .nameplate { padding-bottom:.8em; margin-bottom:.8em }
+      .contacts a { text-decoration:none }
+      .contacts a[href^="https"]:after { content:" (" attr(href) ")"; font-size:.92em }
+      .contacts { gap:.25em 1em; font-size:.87em }
+      .paper h2 { font-size:14pt; margin:1em 0 .5em; break-after:avoid }
+      .paper h3,.job .intro,.job > p { break-after:avoid }
+      .paper li,.examples > div,.paper dl div,.compact { break-inside:avoid }
+      .paper ul { margin:.3em 0 .8em }
+      .paper li { margin-top:.24em }
+      .paper p { orphans:3; widows:3 }
+      .examples > div { margin-bottom:.56em; display:grid; grid-template-columns:1fr auto; column-gap:1em; align-items:baseline }
+      .examples p { grid-column:1 / -1 }
+      .examples .related { grid-column:2; grid-row:1; margin:0 }
+      [data-page="cv"] .paper { font-size:10.6pt; line-height:1.4 }
+      [data-page="cv"] .job { break-inside:avoid }
+      [data-page="cv"] .paper ul { margin:.45em 0 1em }
+    }
+  </style>
+</head>
+<body data-page="biography">
+  <header class="mast">
+    <a class="brand" href="index.html">
+      <span><b>James Valeii</b><small>Senior Software Engineer</small></span>
+    </a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Biography</a>
+      <a href="cv.html">CV</a>
+    </nav>
+    <div class="modes" role="group" aria-label="View format">
+      <button id="json" aria-pressed="true" aria-controls="data">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3H7a2 2 0 0 0-2 2v4a3 3 0 0 1-3 3 3 3 0 0 1 3 3v4a2 2 0 0 0 2 2h2M15 3h2a2 2 0 0 1 2 2v4a3 3 0 0 0 3 3 3 3 0 0 0-3 3v4a2 2 0 0 1-2 2h-2"/></svg>
+        JSON
+      </button>
+      <button id="paper" aria-pressed="false" aria-controls="document">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1"/></svg>
+        PDF / Print
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <h1 class="filename code-tools">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M10 11l-3 3 3 3m4-6 3 3-3 3"/></svg>
+        biography.json
+      </h1>
+      <div class="actions">
+        <button id="fold-all" aria-label="Collapse all" title="Collapse all">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 4 6 6 6-6M6 20l6-6 6 6"/></svg>
+          <span>Collapse all</span>
+        </button>
+        <button id="copy" aria-label="Copy JSON" title="Copy JSON">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+          <span aria-live="polite">Copy JSON</span>
+        </button>
+      </div>
+      <span class="filename paper-tools">Professional biography</span>
+      <button class="print-action" onclick="window.print()">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM17 11h1"/></svg>
+        Print / Save PDF
+      </button>
+    </div>
+    <pre id="data" aria-label="biography.json">{
+  "identity": {
+    "title": "Senior Software Engineer | Solutions Engineering | AI &amp; Technical Leadership"
+  },
+  "contact": {
+    "email": "hello@jamesvaleii.com"
+  },
+  "profiles": {
+    "linkedin": {
+      "network": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jamesvaleii/"
+    },
+    "github": {
+      "network": "GitHub",
+      "url": "https://github.com/jamesvaleii"
+    }
+  },
+  "narratives": {
+    "career-summary": "Senior software engineer and former agency founder with 15 years across enterprise content platforms and e-commerce, specializing in platform migration, API integration and CMS architecture. Has operated 100+ production websites across agency, e-commerce and content-platform roles, and is building agentic and local-inference tooling."
+  },
+  "work_experience": {
+    "goop": {
+      "company": "Goop",
+      "job_title": "Technical Lead / PHP Engineer",
+      "start": "2022-08",
+      "end": "2026-05",
+      "summary": "Technical ownership and engineering leadership across GOOP's content and commerce ecosystem supporting 70M+ annual pageviews. Worked across WordPress/PHP, React, REST APIs, SaaS integrations and legacy systems while partnering with Product, Editorial, Design and Engineering teams."
+    },
+    "no-borders": {
+      "company": "No Borders Inc",
+      "job_title": "Senior Software Engineer",
+      "start": "2021-02",
+      "end": "2022-08",
+      "summary": "I was responsible for architecture, development, integrations and reliability across five e-commerce platforms serving 50,000+ monthly visitors and generating $5M+ in annual revenue."
+    },
+    "boiling-pot-media": {
+      "company": "Boiling Pot Media",
+      "job_title": "Founder &amp; Software Engineer",
+      "start": "2014-04",
+      "end": "2021-03",
+      "summary": "Founded and grew a full-service digital agency from a solo operation into a six-person team spanning software engineering, design, content and administration. Led client discovery, technical architecture, engineering delivery, infrastructure, operations and team development across 125+ projects."
+    }
+  },
+  "volunteer_experience": {
+    "education-for-employment-advisory-committee-for-kresa": {
+      "organization": "Education for Employment Advisory Committee for KRESA",
+      "position": "Web Development Committee Chair",
+      "start": "2017",
+      "end": "2021"
+    },
+    "community-development-act-advisory-committee-city-of-kalamazoo": {
+      "organization": "Community Development Act Advisory Committee, City of Kalamazoo",
+      "position": "Board Member",
+      "start": "2012",
+      "end": "2014"
+    },
+    "north-american-students-of-cooperation-nasco-properties": {
+      "organization": "North American Students of Cooperation (NASCO) Properties",
+      "position": "Board Member",
+      "start": "2007",
+      "end": "2008"
+    },
+    "kalamazoo-collective-housing-kch": {
+      "organization": "Kalamazoo Collective Housing (KCH)",
+      "position": "Co-Founder",
+      "start": "2006",
+      "end": "2011"
+    }
+  },
+  "education": {
+    "western-michigan-university": {
+      "institution": "Western Michigan University",
+      "degree_name": "Bachelor of Science",
+      "degree_type": "bachelor",
+      "field_of_study": "Double Major: Urban &amp; Regional Planning and Rhetoric &amp; Writing"
+    }
+  },
+  "skills": {
+    "php": {
+      "name": "PHP",
+      "category": "Programming Languages"
+    },
+    "python": {
+      "name": "Python",
+      "category": "Programming Languages"
+    },
+    "javascript": {
+      "name": "JavaScript",
+      "category": "Programming Languages"
+    },
+    "typescript": {
+      "name": "TypeScript",
+      "category": "Programming Languages"
+    },
+    "sql": {
+      "name": "SQL",
+      "category": "Programming Languages",
+      "since": "2013"
+    },
+    "react": {
+      "name": "React",
+      "category": "Frameworks &amp; Libraries"
+    },
+    "node-js": {
+      "name": "Node.js",
+      "category": "Frameworks &amp; Libraries"
+    },
+    "fastapi": {
+      "name": "FastAPI",
+      "category": "Frameworks &amp; Libraries",
+      "since": "2025"
+    },
+    "docker": {
+      "name": "Docker",
+      "category": "Infrastructure &amp; DevOps"
+    },
+    "ci-cd-pipelines": {
+      "name": "CI/CD Pipelines",
+      "category": "Infrastructure &amp; DevOps",
+      "since": "2018"
+    },
+    "grafana": {
+      "name": "Grafana",
+      "category": "Infrastructure &amp; DevOps",
+      "since": "2023"
+    },
+    "prometheus": {
+      "name": "Prometheus",
+      "category": "Infrastructure &amp; DevOps",
+      "since": "2025"
+    },
+    "llm": {
+      "name": "LLM",
+      "category": "AI/ML Tooling",
+      "since": "2025"
+    },
+    "mcp": {
+      "name": "MCP",
+      "category": "AI/ML Tooling"
+    },
+    "qdrant": {
+      "name": "Qdrant",
+      "category": "AI/ML Tooling"
+    },
+    "rag": {
+      "name": "RAG",
+      "category": "AI/ML Tooling"
+    },
+    "wordpress": {
+      "name": "WordPress",
+      "category": "Platforms &amp; Design Tools"
+    },
+    "shopify": {
+      "name": "Shopify (Storefront/Admin API, Hydrogen)",
+      "category": "Platforms &amp; Design Tools"
+    },
+    "woocommerce": {
+      "name": "WooCommerce",
+      "category": "Platforms &amp; Design Tools",
+      "since": "2014"
+    },
+    "headless-architecture": {
+      "name": "Headless Architecture",
+      "category": "Platforms &amp; Design Tools",
+      "since": "2020"
+    },
+    "rest-api-design": {
+      "name": "REST API Design",
+      "category": "Platforms &amp; Design Tools",
+      "since": "2016"
+    },
+    "technical-writing": {
+      "name": "Technical Writing",
+      "category": "Professional &amp; Leadership Skills",
+      "since": "2013"
+    },
+    "mentoring": {
+      "name": "Mentoring",
+      "category": "Professional &amp; Leadership Skills",
+      "since": "2014"
+    },
+    "project-scoping": {
+      "name": "Project Scoping",
+      "category": "Professional &amp; Leadership Skills",
+      "since": "2013"
+    }
+  },
+  "expertise": {
+    "solutions-architecture": {
+      "name": "Solutions Architecture",
+      "skills": {
+        "headless-architecture": "Headless Architecture",
+        "rest-api-design": "REST API Design"
+      },
+      "example": "Designed a reusable component system that let editors build articles independently. The entire editorial team adopted it within three months."
+    },
+    "full-stack-engineering": {
+      "name": "Full-Stack Engineering",
+      "skills": {
+        "php": "PHP",
+        "javascript": "JavaScript",
+        "react": "React"
+      },
+      "example": "Connected React components to server-side access rules and analytics to measure how content gating affected signups and purchases."
+    },
+    "technical-discovery": {
+      "name": "Technical Discovery",
+      "skills": {
+        "project-scoping": "Project Scoping"
+      },
+      "example": "Led discovery with clients and scoped the technical work for an agency that delivered more than 125 projects."
+    },
+    "ai-agentic-workflows": {
+      "name": "AI &amp; Agentic Workflows",
+      "skills": {
+        "llm": "LLM"
+      },
+      "example": "Built a pipeline that cleans and groups chat exports, then uses Ollama and Qdrant to make past conversations searchable."
+    },
+    "technical-leadership-mentoring": {
+      "name": "Technical Leadership &amp; Mentoring",
+      "skills": {
+        "mentoring": "Mentoring"
+      },
+      "example": "Hired and mentored engineers and established shared practices for code review and delivery across a multidisciplinary team."
+    },
+    "systems-integration-apis": {
+      "name": "Systems Integration &amp; APIs",
+      "skills": {
+        "rest-api-design": "REST API Design"
+      },
+      "example": "Connected WordPress, Shopify and an existing payment gateway during a migration that kept the store online."
+    },
+    "engineering-automation": {
+      "name": "Engineering Automation",
+      "skills": {
+        "ci-cd-pipelines": "CI/CD Pipelines"
+      },
+      "example": "Automated catalog updates for over 8,000 SKUs, bringing daily manual work down to about 5% of working time."
+    },
+    "e-commerce-cms-architecture": {
+      "name": "E-commerce &amp; CMS Architecture",
+      "skills": {
+        "woocommerce": "WooCommerce",
+        "wordpress": "WordPress"
+      },
+      "example": "Managed architecture, integrations and reliability for five e-commerce platforms serving more than 50,000 visitors a month."
+    },
+    "performance-observability": {
+      "name": "Performance &amp; Observability",
+      "skills": {
+        "grafana": "Grafana"
+      },
+      "example": "Used Rollbar and Grafana to cut the time to detect critical issues from hours to minutes."
+    }
+  },
+  "projects": {
+    "toggle-admin-toolbar-wordpress-plugin": {
+      "title": "Toggle Admin Toolbar WordPress Plugin",
+      "type": "project",
+      "format": "application",
+      "description": "Published WordPress plugin enabling users to toggle visibility of the WordPress admin toolbar."
+    },
+    "ai-observability-stack": {
+      "title": "AI Observability Stack",
+      "type": "project",
+      "format": "application",
+      "description": "Open-source observability stack supporting AI and agentic engineering workflows."
+    },
+    "sprint-guided-code-gen-workflow": {
+      "title": "Sprint-Guided Code Gen Workflow",
+      "type": "project",
+      "format": "application",
+      "description": "Open-source workflow for structured, sprint-guided code generation and agent-assisted software delivery."
+    },
+    "qdrant-embedding-pipeline": {
+      "title": "Qdrant Embedding Pipeline",
+      "type": "project",
+      "format": "application",
+      "description": "An open-source RAG pipeline that turns AI chat exports into a searchable knowledge base using Ollama and Qdrant. Its four stages are structural cleaning, deduplication, semantic clustering and LLM synthesis."
+    },
+    "content-gating": {
+      "title": "Content Gating",
+      "type": "project",
+      "format": "case_study",
+      "description": "Growth-facing React content-gating work connecting backend rules, frontend delivery, analytics, account creation, login behavior, and average order value."
+    },
+    "editorial-self-service-cms": {
+      "title": "Editorial Self-Service CMS",
+      "type": "project",
+      "format": "case_study",
+      "description": "Self-service editorial interface work that reversed failed adoption attempts and removed recurring custom-page implementation work from engineers and product management."
+    },
+    "production-platform-ownership": {
+      "title": "Production Platform Ownership",
+      "type": "project",
+      "format": "case_study",
+      "description": "Ownership and maintenance of a complex production web platform spanning WordPress/PHP, React, SaaS/API integrations, REST endpoints, and legacy code."
+    },
+    "e-commerce-workflow-automation": {
+      "title": "E-Commerce Workflow Automation",
+      "type": "project",
+      "format": "case_study",
+      "description": "Automation and integrations for product management, catalog synchronization, order processing, and daily operations."
+    },
+    "local-ai-systems-environment": {
+      "title": "Local AI Systems Environment",
+      "type": "project",
+      "format": "case_study",
+      "description": "Local AI environment for task-specific inference endpoints, workflow orchestration, repo embeddings, RAG assets, and reviewable agentic workflows."
+    },
+    "client-delivery-and-stakeholder-discovery": {
+      "title": "Client Delivery And Stakeholder Discovery",
+      "type": "project",
+      "format": "case_study",
+      "description": "Agency ownership, client discovery, technical delivery, stakeholder communication, and legal-sector workflow projects."
+    },
+    "agent-harness": {
+      "title": "agent harness",
+      "type": "project",
+      "status": "active",
+      "description": "Agent tooling in development for OpenClaw, OpenCode and Claude Code. The design includes shared instructions, an adversarial review protocol and a cross-harness session manager."
+    }
+  },
+  "achievements": {
+    "goop-editorial-self-service": {
+      "company": "Goop",
+      "text": "Eliminated a longstanding engineering bottleneck; architected flexible self-service CMS component system after previous solutions failed to gain adoption. Achieved 100% Editorial adoption within three months and reclaimed an estimated 97% of engineering capacity previously spent manually building articles."
+    },
+    "goop-content-gating": {
+      "company": "Goop",
+      "text": "Drove measurable e-commerce growth through content gating, creating the backend rules layer that unblocked frontend implementation. Increased account creation 625%, user logins 84% and average order value among converted users by $35, with 100K+ monthly authentication requests at 99.9% uptime."
+    },
+    "goop-shopify-migration": {
+      "company": "Goop",
+      "text": "Drove zero-downtime Shopify migration; served as WordPress integration lead and sole engineer bridging WordPress/Shopify custom plugin connecting Advanced Custom Fields, Shopify Storefront and Admin APIs and GOOP's legacy payment gateway."
+    },
+    "goop-issue-detection": {
+      "company": "Goop",
+      "text": "Improved platform quality and observability through automated testing and Rollbar/Grafana monitoring, reducing critical issue detection from hours to minutes and helping catch approximately 85% of issues before production."
+    },
+    "no-borders-catalog-automation": {
+      "company": "No Borders Inc",
+      "text": "Automated merchandising operations across 8,000+ SKUs, designing a CSV-to-WooCommerce workflow for products, variants, subscriptions, inventory and pricing that reduced daily manual management from 10–25% of working time to approximately 5%."
+    },
+    "no-borders-store-launches": {
+      "company": "No Borders Inc",
+      "text": "Led Product, Design and Business collaboration to launch two conversion-focused e-commerce sites, translating commercial objectives into content architecture, user experience and technical implementation."
+    },
+    "boiling-pot-media-client-delivery": {
+      "company": "Boiling Pot Media",
+      "text": "Delivered 125+ client projects across multiple industries, including CMS, PIM, CRM, e-commerce, automation and self-service solutions for organizations across the US and internationally."
+    },
+    "boiling-pot-media-traffic-scale": {
+      "company": "Boiling Pot Media",
+      "text": "Scaled and maintained high-traffic client platforms, supporting sites receiving up to 1M+ daily visits through CDN implementation, caching, database optimisation and infrastructure tuning, with a target of sub-two-second page loads."
+    },
+    "boiling-pot-media-team-development": {
+      "company": "Boiling Pot Media",
+      "text": "Built and led a multidisciplinary team, hiring and mentoring engineers and other specialists while establishing coding standards, peer review practices and repeatable project workflows."
+    }
+  }
+}</pre>
+    <article class="paper" id="document">
+<header class="nameplate">
+  <h1>James Ryven Valeii</h1>
+  <p class="title">Senior Software Engineer · Solutions Engineering · AI &amp; Technical Leadership</p>
+  <div class="contacts"><a href="mailto:hello@jamesvaleii.com">hello@jamesvaleii.com</a><a href="https://www.linkedin.com/in/jamesvaleii/">LinkedIn</a><a href="https://github.com/jamesvaleii">GitHub</a></div>
+</header>
+<p class="summary">Senior software engineer and former agency founder with 15 years across enterprise content platforms and e-commerce, specializing in platform migration, API integration and CMS architecture. Has operated 100+ production websites across agency, e-commerce and content-platform roles, and is building agentic and local-inference tooling.</p>
+<section><h2>Professional experience</h2>
+<div class="job">
+<div class="intro"><h3>Goop <span>Technical Lead / PHP Engineer</span></h3>
+<span class="dates">Aug 2022 – May 2026</span></div>
+<p>Technical ownership and engineering leadership across GOOP&#x27;s content and commerce ecosystem supporting 70M+ annual pageviews. Worked across WordPress/PHP, React, REST APIs, SaaS integrations and legacy systems while partnering with Product, Editorial, Design and Engineering teams.</p>
+<ul><li>Eliminated a longstanding engineering bottleneck; architected flexible self-service CMS component system after previous solutions failed to gain adoption. Achieved 100% Editorial adoption within three months and reclaimed an estimated 97% of engineering capacity previously spent manually building articles.</li><li>Drove measurable e-commerce growth through content gating, creating the backend rules layer that unblocked frontend implementation. Increased account creation 625%, user logins 84% and average order value among converted users by $35, with 100K+ monthly authentication requests at 99.9% uptime.</li><li>Drove zero-downtime Shopify migration; served as WordPress integration lead and sole engineer bridging WordPress/Shopify custom plugin connecting Advanced Custom Fields, Shopify Storefront and Admin APIs and GOOP&#x27;s legacy payment gateway.</li><li>Improved platform quality and observability through automated testing and Rollbar/Grafana monitoring, reducing critical issue detection from hours to minutes and helping catch approximately 85% of issues before production.</li></ul>
+</div>
+<div class="job">
+<div class="intro"><h3>No Borders Inc <span>Senior Software Engineer</span></h3>
+<span class="dates">Feb 2021 – Aug 2022</span></div>
+<p>I was responsible for architecture, development, integrations and reliability across five e-commerce platforms serving 50,000+ monthly visitors and generating $5M+ in annual revenue.</p>
+<ul><li>Automated merchandising operations across 8,000+ SKUs, designing a CSV-to-WooCommerce workflow for products, variants, subscriptions, inventory and pricing that reduced daily manual management from 10–25% of working time to approximately 5%.</li><li>Led Product, Design and Business collaboration to launch two conversion-focused e-commerce sites, translating commercial objectives into content architecture, user experience and technical implementation.</li></ul>
+</div>
+<div class="job">
+<div class="intro"><h3>Boiling Pot Media <span>Founder &amp; Software Engineer</span></h3>
+<span class="dates">Apr 2014 – Mar 2021</span></div>
+<p>Founded and grew a full-service digital agency from a solo operation into a six-person team spanning software engineering, design, content and administration. Led client discovery, technical architecture, engineering delivery, infrastructure, operations and team development across 125+ projects.</p>
+<ul><li>Delivered 125+ client projects across multiple industries, including CMS, PIM, CRM, e-commerce, automation and self-service solutions for organizations across the US and internationally.</li><li>Scaled and maintained high-traffic client platforms, supporting sites receiving up to 1M+ daily visits through CDN implementation, caching, database optimisation and infrastructure tuning, with a target of sub-two-second page loads.</li><li>Built and led a multidisciplinary team, hiring and mentoring engineers and other specialists while establishing coding standards, peer review practices and repeatable project workflows.</li></ul>
+</div>
+</section>
+<section class="compact"><h2>Skills</h2><dl>
+<div><dt>Programming Languages</dt><dd>PHP, Python, JavaScript, TypeScript, SQL (since 2013)</dd></div>
+<div><dt>Frameworks &amp; Libraries</dt><dd>React, Node.js, FastAPI (since 2025)</dd></div>
+<div><dt>Infrastructure &amp; DevOps</dt><dd>Docker, CI/CD Pipelines (since 2018), Grafana (since 2023), Prometheus (since 2025)</dd></div>
+<div><dt>AI/ML Tooling</dt><dd>LLM (since 2025), MCP, Qdrant, RAG</dd></div>
+<div><dt>Platforms &amp; Design Tools</dt><dd>WordPress, Shopify (Storefront/Admin API, Hydrogen), WooCommerce (since 2014), Headless Architecture (since 2020), REST API Design (since 2016)</dd></div>
+<div><dt>Professional &amp; Leadership Skills</dt><dd>Technical Writing (since 2013), Mentoring (since 2014), Project Scoping (since 2013)</dd></div>
+</dl></section>
+<section class="compact"><h2>Education</h2>
+<h3>Western Michigan University</h3><p>Bachelor of Science · Double Major: Urban &amp; Regional Planning and Rhetoric &amp; Writing</p>
+</section>
+<section class="compact"><h2>Community service</h2>
+<div class="intro service"><p><strong>Web Development Committee Chair</strong> · Education for Employment Advisory Committee for KRESA</p><span class="dates">2017 – 2021</span></div>
+<div class="intro service"><p><strong>Board Member</strong> · Community Development Act Advisory Committee, City of Kalamazoo</p><span class="dates">2012 – 2014</span></div>
+<div class="intro service"><p><strong>Board Member</strong> · North American Students of Cooperation (NASCO) Properties</p><span class="dates">2007 – 2008</span></div>
+<div class="intro service"><p><strong>Co-Founder</strong> · Kalamazoo Collective Housing (KCH)</p><span class="dates">2006 – 2011</span></div>
+</section>
+<section class="examples"><h2>Expertise</h2>
+<div><h3>Solutions Architecture</h3><p>Designed a reusable component system that let editors build articles independently. The entire editorial team adopted it within three months.</p><p class="related">Headless Architecture · REST API Design</p></div>
+<div><h3>Full-Stack Engineering</h3><p>Connected React components to server-side access rules and analytics to measure how content gating affected signups and purchases.</p><p class="related">PHP · JavaScript · React</p></div>
+<div><h3>Technical Discovery</h3><p>Led discovery with clients and scoped the technical work for an agency that delivered more than 125 projects.</p><p class="related">Project Scoping</p></div>
+<div><h3>AI &amp; Agentic Workflows</h3><p>Built a pipeline that cleans and groups chat exports, then uses Ollama and Qdrant to make past conversations searchable.</p><p class="related">LLM</p></div>
+<div><h3>Technical Leadership &amp; Mentoring</h3><p>Hired and mentored engineers and established shared practices for code review and delivery across a multidisciplinary team.</p><p class="related">Mentoring</p></div>
+<div><h3>Systems Integration &amp; APIs</h3><p>Connected WordPress, Shopify and an existing payment gateway during a migration that kept the store online.</p><p class="related">REST API Design</p></div>
+<div><h3>Engineering Automation</h3><p>Automated catalog updates for over 8,000 SKUs, bringing daily manual work down to about 5% of working time.</p><p class="related">CI/CD Pipelines</p></div>
+<div><h3>E-commerce &amp; CMS Architecture</h3><p>Managed architecture, integrations and reliability for five e-commerce platforms serving more than 50,000 visitors a month.</p><p class="related">WooCommerce · WordPress</p></div>
+<div><h3>Performance &amp; Observability</h3><p>Used Rollbar and Grafana to cut the time to detect critical issues from hours to minutes.</p><p class="related">Grafana</p></div>
+</section>
+<section class="examples"><h2>Projects</h2>
+<div><h3>Toggle Admin Toolbar WordPress Plugin <span>Application</span></h3><p>Published WordPress plugin enabling users to toggle visibility of the WordPress admin toolbar.</p></div>
+<div><h3>AI Observability Stack <span>Application</span></h3><p>Open-source observability stack supporting AI and agentic engineering workflows.</p></div>
+<div><h3>Sprint-Guided Code Gen Workflow <span>Application</span></h3><p>Open-source workflow for structured, sprint-guided code generation and agent-assisted software delivery.</p></div>
+<div><h3>Qdrant Embedding Pipeline <span>Application</span></h3><p>An open-source RAG pipeline that turns AI chat exports into a searchable knowledge base using Ollama and Qdrant. Its four stages are structural cleaning, deduplication, semantic clustering and LLM synthesis.</p></div>
+<div><h3>Content Gating <span>Case study</span></h3><p>Growth-facing React content-gating work connecting backend rules, frontend delivery, analytics, account creation, login behavior, and average order value.</p></div>
+<div><h3>Editorial Self-Service CMS <span>Case study</span></h3><p>Self-service editorial interface work that reversed failed adoption attempts and removed recurring custom-page implementation work from engineers and product management.</p></div>
+<div><h3>Production Platform Ownership <span>Case study</span></h3><p>Ownership and maintenance of a complex production web platform spanning WordPress/PHP, React, SaaS/API integrations, REST endpoints, and legacy code.</p></div>
+<div><h3>E-Commerce Workflow Automation <span>Case study</span></h3><p>Automation and integrations for product management, catalog synchronization, order processing, and daily operations.</p></div>
+<div><h3>Local AI Systems Environment <span>Case study</span></h3><p>Local AI environment for task-specific inference endpoints, workflow orchestration, repo embeddings, RAG assets, and reviewable agentic workflows.</p></div>
+<div><h3>Client Delivery And Stakeholder Discovery <span>Case study</span></h3><p>Agency ownership, client discovery, technical delivery, stakeholder communication, and legal-sector workflow projects.</p></div>
+<div><h3>agent harness <span>Active</span></h3><p>Agent tooling in development for OpenClaw, OpenCode and Claude Code. The design includes shared instructions, an adversarial review protocol and a cross-harness session manager.</p></div>
+</section>
+    </article>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const pre = byId('data');
+    const raw = pre.textContent;
+    const groups = [];
+    const all = byId('fold-all');
+    function span(parent, cls, text) {
+      const el = document.createElement('span');
+      el.className = cls;
+      parent.append(el);
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+    function label(button, text) {
+      button.querySelector('span').textContent = button.title = text;
+      button.setAttribute('aria-label', text);
+    }
+    function refresh() {
+      const folded = groups.filter(g => g.top).every(g => g.content.hidden);
+      label(all,folded ? 'Expand all' : 'Collapse all');
+      all.querySelector('path').setAttribute('d',folded ? 'm6 9 6-6 6 6M6 15l6 6 6-6' : 'm6 4 6 6 6-6M6 20l6-6 6 6');
+    }
+    function setGroup(g,closed) {
+      g.content.hidden = closed;
+      g.hint.hidden = !closed;
+      g.button.setAttribute('aria-expanded',String(!closed));
+    }
+    let number = 0;
+    function line(parent,depth) {
+      const row = span(parent,'line');
+      row.style.setProperty('--depth',depth);
+      row.dataset.n = ++number;
+      return row;
+    }
+    function render(parent,depth,key,value,comma) {
+      const row = line(parent,depth);
+      if (key !== null) {
+        span(row,'key',JSON.stringify(key));
+        row.append(': ');
+      }
+      if (typeof value !== 'object' || value === null) {
+        const token = span(row,'string');
+        if (typeof value === 'string' && (/^https:\/\//.test(value) || key === 'email')) {
+          const a = document.createElement('a');
+          a.href = key === 'email' ? 'mailto:' + value : value;
+          a.textContent = value;
+          token.append('"',a,'"');
+        } else token.textContent = JSON.stringify(value);
+        row.append(comma);
+        return;
+      }
+      row.append('{');
+      const content = span(parent,'children');
+      if (key !== null) {
+        const button = document.createElement('button');
+        button.className = 'fold';
+        button.setAttribute('aria-label',key);
+        button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></svg>';
+        row.prepend(button);
+        const g = {button,content,top:depth===1,hint:span(row,'folded',' … }'+comma)};
+        button.onclick = () => { setGroup(g,!content.hidden); refresh(); };
+        setGroup(g,false);
+        groups.push(g);
+      }
+      const entries = Object.entries(value);
+      entries.forEach(([k,v],i) => render(content,depth+1,k,v,i < entries.length-1 ? ',' : ''));
+      line(content,depth).append('}'+comma);
+    }
+    const tree = document.createDocumentFragment();
+    render(tree,0,null,JSON.parse(raw),'');
+    pre.replaceChildren(tree);
+    pre.classList.add('rich');
+    all.onclick = () => {
+      const close = groups.some(g => g.top && !g.content.hidden);
+      groups.forEach(g => setGroup(g, close && g.top));
+      refresh();
+    };
+    const copy = byId('copy');
+    const original = copy.querySelector('svg').innerHTML;
+    let reset;
+    copy.onclick = async () => {
+      let success = false;
+      try {
+        await navigator.clipboard.writeText(raw);
+        success = true;
+      } catch {
+        const field = document.createElement('textarea');
+        field.value = raw;
+        field.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+        document.body.append(field);
+        field.select();
+        try { success = document.execCommand('copy'); } catch {}
+        field.remove();
+        copy.focus();
+      }
+      if (!success) { window.prompt('Copy JSON',raw); return; }
+      label(copy,'Copied');
+      const icon = copy.querySelector('svg');
+      icon.innerHTML = '<path d="m4 12 5 5L20 6"/>';
+      clearTimeout(reset);
+      reset = setTimeout(() => { label(copy,'Copy JSON'); icon.innerHTML = original; },1600);
+    };
+    function format(printing) {
+      document.body.classList.toggle('printing',printing);
+      byId('json').setAttribute('aria-pressed', String(!printing));
+      byId('paper').setAttribute('aria-pressed', String(printing));
+      document.querySelectorAll('.mast a').forEach(a => a.hash = printing ? 'print' : '');
+    }
+    byId('json').onclick = () => format(false);
+    byId('paper').onclick = () => format(true);
+    format(location.hash === '#print');
+    window.addEventListener('hashchange', () => format(location.hash === '#print'));
+  </script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 # jamesvaleii.com
 
-The site presents selected professional information as JSON. A future design can render the same responses.
+The biography and CV offer an interactive JSON view and a printable layout. API clients should use the named JSON feeds.
 
 | Path | Response |
 | --- | --- |
-| `/` and `/biography.json` | Professional biography with [named collections](documentation/user/guide.md) such as `skills["node-js"]` |
+| `/` | Full professional biography in HTML |
+| `/cv/` | Printable CV with projects and expertise omitted from the JSON view |
+| `/biography.json` | Professional biography with [named collections](documentation/user/guide.md) such as `skills["node-js"]` |
 | `/experience.json` | Application Helper work experience with ordered `entries` |
 | `/resume.json` | [JSON Resume](https://github.com/jsonresume/resume-schema/blob/v1.0.0/schema.json) work section |
 
@@ -20,10 +22,8 @@ python3 feed.py build
 python3 feed.py serve --port 8000
 ```
 
-Read [the local biography](http://127.0.0.1:8000/biography.json). Restart the preview after replacing the snapshot. The server exposes only the four paths in the table.
+Open the [biography](http://127.0.0.1:8000/) or [CV](http://127.0.0.1:8000/cv/). The [standalone pages](preview/) also work offline. When the snapshot changes, update both pages and review the print layouts. The build checks the embedded JSON against the public data. Restart the preview to load changes.
 
 ## Publication
 
-The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the five files built under `_site/` from main. Select GitHub Actions as the Pages source before release. Review the [release checks](documentation/development/roadmap.md).
-
-Use `/biography.json` for API clients. GitHub Pages serves the same bytes through `index.html` at the root with a `text/html` header. A host with header control can serve the root as `application/json`, as the local preview does.
+The [workflow](.github/workflows/static.yml) tests pull requests and deploys only the six files built under `_site/` from main. Select GitHub Actions as the Pages source before release. Review the [release checks](documentation/development/roadmap.md).

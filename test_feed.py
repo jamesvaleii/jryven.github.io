@@ -84,17 +84,39 @@ class ExperienceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             feed.resume_view(self.source)
 
-    def test_build_only_publishes_feed_and_domain(self):
+    def test_build_only_publishes_reviewed_pages_feeds_and_domain(self):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "_site"
             feed.build(output)
-            self.assertEqual({p.name for p in output.iterdir()},
-                             {"index.html", "biography.json", "experience.json", "resume.json", "CNAME"})
+            feed.build(output)
+            self.assertEqual({p.relative_to(output).as_posix() for p in output.rglob("*") if p.is_file()},
+                             {"index.html", "cv/index.html", "biography.json", "experience.json",
+                              "resume.json", "CNAME"})
+            self.assertEqual((output / "CNAME").read_bytes(), b"www.jamesvaleii.com")
             for path, body in feed.responses().items():
-                self.assertEqual((output / (path[1:] or "index.html")).read_bytes(), body)
-            (output / "unexpected.txt").touch()
-            with self.assertRaises(ValueError):
-                feed.build(output)
+                if path.endswith(".json"):
+                    self.assertEqual((output / path[1:]).read_bytes(), body)
+            for route, page in (("/", "biography"), ("/cv/", "cv")):
+                content = (output / route[1:] / "index.html").read_text(encoding="utf-8")
+                self.assertIn(f'<body data-page="{page}">', content)
+                self.assertIn(f'rel="canonical" href="https://www.jamesvaleii.com{route}"', content)
+                self.assertIn(f'property="og:url" content="https://www.jamesvaleii.com{route}"', content)
+                self.assertRegex(content, r'<a href="/"[^>]*>Biography</a>')
+                self.assertRegex(content, r'<a href="/cv/"[^>]*>CV</a>')
+                self.assertNotIn("voyante-annotation", content)
+            for name in ("unexpected.txt", "cv/extra.html"):
+                (output / name).touch()
+                with self.assertRaises(ValueError):
+                    feed.build(output)
+                (output / name).unlink()
+
+    def test_build_refuses_stale_page_data(self):
+        biography = json.loads(feed.responses()["/biography.json"])
+        cv = {k: v for k, v in biography.items() if k not in {"expertise", "projects"}}
+        with self.assertRaisesRegex(ValueError, "index.html"):
+            feed.public_page("index.html", cv)
+        with self.assertRaisesRegex(ValueError, "cv.html"):
+            feed.public_page("cv.html", biography)
 
     def test_build_refuses_linked_outputs_before_writing(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -102,38 +124,55 @@ class ExperienceTests(unittest.TestCase):
             output.mkdir()
             sentinel = Path(folder) / "unchanged"
             sentinel.write_bytes(b"initial")
-            target = output / "resume.json"
-            for link in (target.symlink_to, target.hardlink_to):
-                with self.subTest(link=link.__name__):
-                    link(sentinel)
-                    with self.assertRaises(ValueError):
-                        feed.build(output)
-                    self.assertEqual(sentinel.read_bytes(), b"initial")
-                    self.assertEqual(list(output.iterdir()), [target])
-                    target.unlink()
+            (output / "cv").symlink_to(folder, target_is_directory=True)
+            with self.assertRaises(ValueError):
+                feed.build(output)
+            self.assertFalse((Path(folder) / "index.html").exists())
+            (output / "cv").unlink()
+            (output / "cv").mkdir()
+            for target in (output / "resume.json", output / "cv/index.html"):
+                for link in (target.symlink_to, target.hardlink_to):
+                    with self.subTest(link=link.__name__, target=target):
+                        link(sentinel)
+                        with self.assertRaises(ValueError):
+                            feed.build(output)
+                        self.assertEqual(sentinel.read_bytes(), b"initial")
+                        self.assertFalse((output / "index.html").exists())
+                        target.unlink()
 
     def test_http_surface(self):
         with feed.FeedServer(("127.0.0.1", 0), feed.FeedHandler) as server:
-            server.bodies = feed.responses()
+            server.bodies = feed.public_responses()
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:
                 client = HTTPConnection(*server.server_address, timeout=3)
-                for path, body in server.bodies.items():
+                routes = {**server.bodies, "/cv": server.bodies["/cv/"]}
+                for path, body in routes.items():
                     for method in ("GET", "HEAD"):
                         client.request(method, path + "?test=1")
                         response = client.getresponse()
                         self.assertEqual(response.status, 200)
-                        self.assertEqual(response.headers.get_content_type(), "application/json")
+                        mime = "application/json" if path.endswith(".json") else "text/html"
+                        self.assertEqual(response.headers.get_content_type(), mime)
                         self.assertEqual(int(response.headers["Content-Length"]), len(body))
                         self.assertEqual(response.read(), body if method == "GET" else b"")
-                for path in ("/cv", "/about", "/.git/config", "/../README.md",
+                for path in ("/preview/cv.html", "/about", "/.git/config", "/../README.md",
                              "/site.json", "/bio.json", "/current.json", "/selection.json"):
                     client.request("GET", path)
                     response = client.getresponse()
                     self.assertEqual(response.status, 404)
                     self.assertEqual(json.load(response), {"error": "Not found"})
                 server.private_preview = True
+                server.bodies = feed.responses()
+                client.request("GET", "/cv/")
+                response = client.getresponse()
+                self.assertEqual(response.status, 404)
+                self.assertEqual(json.load(response), {"error": "Not found"})
+                client.request("GET", "/")
+                response = client.getresponse()
+                self.assertEqual(response.headers.get_content_type(), "application/json")
+                self.assertEqual(response.read(), server.bodies["/biography.json"])
                 client.request("GET", "/biography.json")
                 response = client.getresponse()
                 self.assertEqual(response.status, 200)

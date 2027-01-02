@@ -1,6 +1,8 @@
 # Read the feeds
 
-Use `GET /biography.json` for the full public presentation. The root serves the same JSON body. Read `work_experience` for roles and `achievements` for results. Empty optional sections, including `certifications`, are omitted.
+Open `/` for the biography or `/cv/` for the CV. Select **JSON** to browse and copy the data. Select **PDF / Print** to read the formatted document, then use the browser’s print dialog to print or save a PDF.
+
+Use `GET /biography.json` for the full public presentation. Read `work_experience` for roles and `achievements` for results. Empty optional sections, including `certifications`, are omitted.
 
 The biography uses named objects throughout. Use `contact.email` for the selected email and `profiles.github.url` for the canonical GitHub link. A narrative is keyed by its purpose. Work experience uses the public job slug. Dates use the known precision, such as `2022-08` for a month or `2021` for a year.
 

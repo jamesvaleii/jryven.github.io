@@ -1,6 +1,7 @@
-"""Build the public biography and work feeds or preview them on loopback."""
+"""Build the public biography, CV and feeds or preview them on loopback."""
 
 import argparse
+import html
 import re
 from datetime import date
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -92,18 +93,52 @@ def responses(snapshot=ROOT / "site.json"):
     return render(presentation.decode(snapshot.read_bytes()))
 
 
-def build(output):
+def public_page(name, expected):
+    """Check the standalone page against the release data before adapting its links."""
+    path = ROOT / "preview" / name
+    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected a regular page: {name}")
+    page = path.read_text(encoding="utf-8")
+    blocks = re.findall(r'<pre id="data"[^>]*>(.*?)</pre>', page, re.DOTALL)
+    if len(blocks) != 1 or presentation.decode(html.unescape(blocks[0])) != expected:
+        raise ValueError(f"{name} does not match the approved biography")
+
+    # Keep the source pages navigable on file:// and publish clean URLs on Pages.
+    page = page.replace('href="index.html"', 'href="/"').replace('href="cv.html"', 'href="/cv/"')
+    return page.encode("utf-8")
+
+
+def public_responses():
     bodies = responses()
+    biography = presentation.decode(bodies["/biography.json"])
+    cv = {k: v for k, v in biography.items() if k not in {"projects", "expertise"}}
+    bodies["/"] = public_page("index.html", biography)
+    bodies["/cv/"] = public_page("cv.html", cv)
+    return bodies
+
+
+def build(output):
+    bodies = public_responses()
     # Refuse a dirty output directory so stale or private files cannot be uploaded.
     output.mkdir(exist_ok=True)
-    files = {(path[1:] or "index.html"): body for path, body in bodies.items()}
+    files = {path[1:] + ("index.html" if path.endswith("/") else ""): body
+             for path, body in bodies.items()}
     domain = ROOT / "CNAME"
     if domain.is_symlink() or domain.read_bytes().strip() != b"www.jamesvaleii.com":
         raise ValueError("Unexpected custom domain")
     files["CNAME"] = b"www.jamesvaleii.com"
-    if output.is_symlink() or any(p.is_symlink() or p.name not in files or not p.is_file()
-                                  or p.stat().st_nlink != 1 for p in output.iterdir()):
-        raise ValueError("Unexpected files or symlinks in the publish directory")
+    for folder in (output, output / "cv"):
+        if folder.is_symlink():
+            raise ValueError("Unexpected files or symlinks in the publish directory")
+        if not folder.exists():
+            continue
+        for path in folder.iterdir():
+            if path == output / "cv" and path.is_dir():
+                continue
+            if (path.is_symlink() or path.relative_to(output).as_posix() not in files
+                    or not path.is_file() or path.stat().st_nlink != 1):
+                raise ValueError("Unexpected files or symlinks in the publish directory")
+    (output / "cv").mkdir(exist_ok=True)
     for name, body in files.items():
         (output / name).write_bytes(body)
 
@@ -115,18 +150,24 @@ class FeedServer(ThreadingHTTPServer):
 
 class FeedHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if getattr(self.server, "private_preview", False):
+        path = urlsplit(self.path).path
+        private = getattr(self.server, "private_preview", False)
+        if private:
             authority = f"127.0.0.1:{self.server.server_port}"
             if (self.headers.get("Host") != authority or
                     self.headers.get("Origin", "http://" + authority) != "http://" + authority):
                 self.send_error(403)
                 return
-        body = self.server.bodies.get(urlsplit(self.path).path)
+        else:
+            path = {"/index.html": "/", "/cv": "/cv/", "/cv/index.html": "/cv/"}.get(path, path)
+        body = self.server.bodies.get(path)
+        is_page = not private and body is not None and path in {"/", "/cv/"}
         self.send_response(200 if body is not None else 404)
         if body is None:
             body = b'{"error":"Not found"}\n'
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        if not getattr(self.server, "private_preview", False):
+        mime = "text/html" if is_page else "application/json"
+        self.send_header("Content-Type", f"{mime}; charset=utf-8")
+        if not private:
             self.send_header("Access-Control-Allow-Origin", "*")
         else:
             self.send_header("Cache-Control", "private, no-store")
@@ -153,6 +194,6 @@ if __name__ == "__main__":
     else:
         with FeedServer(("127.0.0.1", args.port), FeedHandler) as server:
             server.private_preview = args.preview is not None
-            server.bodies = responses(args.preview) if args.preview else responses()
+            server.bodies = responses(args.preview) if args.preview else public_responses()
             print(f"Serving http://127.0.0.1:{server.server_port}/", flush=True)
             server.serve_forever()
